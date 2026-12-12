@@ -13,9 +13,13 @@ In July 2025 I gave a talk at the OWASP Bay Area meetup about using machine lear
 
 Start with the simplest picture of access control: users on one side, permissions on the other, and a line for every grant.
 
+![Seven users connected directly to six permissions, with lines crossing everywhere](/assets/img/role-mining/direct-grants.png)
+
 With 7 users and 6 resources you can already have up to 42 individual grants (users × resources). Every one of them is something someone had to request, approve, review, and eventually revoke. That's what makes onboarding slow, offboarding risky, and access reviews painful. It's also what auditors look at: SOX Section 404, HIPAA, PCI DSS (requirements 7.2.1 and 7.2.2), NIST SP 800-53 and FedRAMP all expect you to show who has access to what, and why.
 
 Roles fix this by adding a layer in the middle. Instead of granting a new hire eight resources, you give them one or two roles. Fewer requests, a cleaner mapping to job responsibilities, and a review process that's about "should Alice be an SRE?" instead of 40 line items.
+
+![The same users and permissions with three roles in the middle and far fewer lines](/assets/img/role-mining/roles.png)
 
 The hard part is the obvious question: **what should the roles be?** In a real company the access data already exists, and it's messy. Role mining is the job of finding good roles in it.
 
@@ -29,15 +33,23 @@ The technique doesn't care much what a permission is. It can be:
 
 For microservices it's useful to make the permission a tuple of attributes, for example `(region, service, endpoint, method, namespace)`. A permission like `(us-west-2, billing, /invoices, GET, team-a)` is just one more column. If your policy needs more context, add more attributes to the tuple.
 
+![Roles mapping users to microservice permission tuples such as (microservice1, READ, url_1)](/assets/img/role-mining/microservice-tuples.png)
+
 ## Roles are bicliques
 
 Look at the user–permission picture as a graph. It's **bipartite**: the vertices split into two groups (users and permissions), and edges only go between the groups.
 
 Now find a set of users who *all* have *every* permission in some set. In graph terms that's a **biclique**: a fully connected block of users and permissions, like a fully connected layer in a neural network.
 
+![A bipartite graph of users and permissions with one biclique highlighted in pink](/assets/img/role-mining/biclique.png)
+
 That block is exactly a role. Replace all its edges with a single role node: each user gets one edge to the role, and the role gets one edge to each permission. Three users and two permissions go from 6 edges to 5, and the savings grow fast with bigger blocks.
 
+![A biclique of three users and two permissions replaced by a single role node](/assets/img/role-mining/biclique-to-role.png)
+
 So "find the fewest roles that explain everyone's access" becomes a known graph problem: the **minimum biclique cover**. Cover every edge using as few bicliques as possible. Unfortunately it's NP-hard, so for real data you want good approximations, not exact answers.
+
+![Every edge of the graph covered by three colored bicliques](/assets/img/role-mining/min-biclique-cover.png)
 
 ## The Netflix Prize connection
 
