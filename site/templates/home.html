@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <h1>{{ cv.name }}</h1>
+  <p class="headline">{{ cv.headline }}</p>
+  <div class="prose">
+    {{ about_html | safe }}
+  </div>
+  <p class="actions">
+    <a class="button" href="/cv/">Read my CV</a>
+    <a class="button ghost" href="/assets/Omurzakov_Sultan_CV.pdf">Download PDF</a>
+  </p>
+</section>
+
+<section>
+  <h2 class="section-title">Writing</h2>
+  {% if posts %}
+  <ul class="post-list">
+    {% for post in posts %}
+    <li>
+      <a href="{{ post.url }}">{{ post.title }}</a>
+      <time datetime="{{ post.date.isoformat() }}">{{ post.date_human }}</time>
+    </li>
+    {% endfor %}
+  </ul>
+  <p><a href="/blog/">All posts →</a></p>
+  {% else %}
+  <p class="muted">First posts coming soon.</p>
+  {% endif %}
+</section>
+{% endblock %}

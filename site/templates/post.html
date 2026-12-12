@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block description %}{{ post.summary or site.description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block content %}
+<article class="post">
+  <header class="page-head">
+    <h1>{{ post.title }}</h1>
+    <p class="muted">
+      <time datetime="{{ post.date.isoformat() }}">{{ post.date_human }}</time> · {{ post.reading_minutes }} min read
+      {% if post.tags %} · {% for t in post.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% endif %}
+    </p>
+  </header>
+  <div class="prose">
+    {{ post.body_html | safe }}
+  </div>
+  <footer class="post-foot">
+    <a href="/blog/">← All posts</a>
+  </footer>
+</article>
+{% endblock %}

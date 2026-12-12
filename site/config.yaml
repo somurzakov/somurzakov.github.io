@@ -1,0 +1,14 @@
+# Site settings. Edit freely, then run ./build.sh (or just push: GitHub builds it).
+title: Sultan Omurzakov
+url: https://somurzakov.github.io
+description: Security engineer. Platform security, identity and authorization, supply chain.
+author: Sultan Omurzakov
+
+# Shown in the header and footer. Remove any you don't want public.
+links:
+  - label: GitHub
+    url: https://github.com/somurzakov
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/somurzakov/
+  - label: Email
+    url: mailto:somurzakov@gmail.com

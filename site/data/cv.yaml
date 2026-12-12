@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+#
+# Source of truth for the CV. Edit this file, then run ./build.sh
+# Markdown works inside any text: **bold**, *italic*, [link](https://...)
+
+cv:
+  name: Sultan Omurzakov
+  headline: Security Engineer · Platform Security · Identity & Authorization · Supply Chain
+  location: Palo Alto, CA
+  email: somurzakov@gmail.com
+  phone: +1-919-721-7764
+  # Uncomment once the site has content:
+  # website: https://somurzakov.github.io/
+  social_networks:
+    - network: LinkedIn
+      username: somurzakov
+    - network: GitHub
+      username: somurzakov
+
+  sections:
+    summary:
+      - Security engineer who builds identity, access and detection systems from design to production. Leads the Platform Security team at **Zoox** and designed its first platform-level authorization (OPA, 37 services), built zero-trust access at **Roblox**, and led ML-driven IoT threat research at **Palo Alto Networks** (**3 granted US patents**).
+
+    experience:
+      - company: Zoox
+        position: Senior Software Engineer, Product Security
+        location: Foster City, CA
+        start_date: 2024-08
+        end_date: present
+        highlights:
+          - Lead the **Platform Security** team (**6 engineers**), responsible for product security at the platform level, including the P0 product authN/authZ service. Authored the designs for the authorization engine, Traefik middleware and Entra ID federation, and drove their technical decisions.
+          - 'Designed and implemented Zoox''s first **platform-level authorization**: a distributed microservice **authorization engine on Open Policy Agent (OPA)**, adopted by **37 services**, with integrations for C++, Kotlin, Python, Node.js and Go codebases.'
+          - Designed a Kubernetes-native **Traefik authorization middleware**, adopted by **10 services** and built into the new-service bootstrap, giving every new service **zero-code** authN/authZ on day 0.
+          - Migrated the P0 product authentication service (**~500 RPS**) onto the company's **cellular architecture** (**4 multi-region cells**, multi-cluster, active-active, with custom traffic-distribution policies), and moved it to **continuous deployment** (Kargo by Akuity, then Harness) with **zero downtime**.
+          - Built a **package cooldown plugin for JFrog Artifactory** that blocks newly published packages until a waiting period passes, cutting exposure to malicious and compromised releases. Avoided **~$500K** in licensing for JFrog Curation, the commercial equivalent.
+          - Ran **AI-driven security reviews with Anthropic's Claude Mythos models**, and triaged and fixed the findings.
+          - Onboarded **SonarQube** and built a custom **code-complexity analysis pipeline** in CI/CD that reduced cyclomatic complexity and raised maintainability index scores.
+          - Federated identity across multiple **Microsoft Entra ID** domains for **1,000+ contractors**, migrating **6 apps across 5 environments** gradually with zero downtime.
+          - Hardened the platform by removing direct network access to **4 critical production services** behind secure bastions, and built detection for **stale secrets in Kubernetes** clusters.
+          - Assessed the platform's cryptographic footprint for **post-quantum risk**, and delivered analysis of post-quantum migration and recent advances in **differential cryptanalysis**.
+
+      - company: Roblox
+        position: Senior Security Software Engineer
+        location: San Mateo, CA
+        start_date: 2023-04
+        end_date: 2024-06
+        highlights:
+          - Led a team of 3 engineers that designed and rolled out an **identity-aware proxy (HashiCorp Boundary)** across Roblox's global production infrastructure, replacing perimeter access with zero-trust, per-engineer access. **Cut attack surface by 70%** and closed open security findings.
+          - Designed and built a custom **ABAC authorization service for Boundary** that enforces fine-grained, attribute-based access policies. Invited by HashiCorp to present the rollout and this custom authorization at [HashiCorp Bay Area Strategy Day](https://www.linkedin.com/posts/somurzakov_what-a-great-day-at-hashicorp-bay-area-strategy-activity-7086950981384486913-Iso7/) (2023).
+          - Architected and built the proof of concept for a security data lake on Kafka, Flink, Airflow and AWS Athena to centralize security telemetry.
+
+      - company: Palo Alto Networks
+        position: Principal Data Software Engineer, IoT Security
+        location: Santa Clara, CA
+        start_date: 2021-07
+        end_date: 2023-03
+        highlights:
+          - '**Promoted within 6 months** to lead the IoT security research team and its roadmap.'
+          - Researched IoT / IoMT / OT threats and vulnerabilities, and built online and offline detections that protect customer networks.
+          - Designed ML models that analyze network traffic to detect threats and surface insights for customers. Root-caused degradation in a production online ML model and drove the fix.
+          - Earned **3 granted US patents** in ransomware detection, SBOM / vulnerability management and device discovery (see Patents).
+          - Published [Unit 42 research](https://unit42.paloaltonetworks.com/iot-supply-chain-cve-2021-28372/) on the ThroughTek Kalay IP-camera flaw (CVE-2021-28372).
+          - Delivered custom analyses for field teams and customers, and mentored new-hire researchers.
+
+      - company: Truist Financial
+        position: VP, Senior Data Scientist, Corporate Cyber Security
+        location: Raleigh, NC
+        start_date: 2018-08
+        end_date: 2021-07
+        highlights:
+          - '**DLP triage:** reverse-engineered the Forcepoint database and trained an XGBoost classifier, turning a days-long manual review of **5%** of incidents into real-time triage with **100% coverage**. Tuned for heavy class imbalance and extracted human-readable rules for analysts.'
+          - '**Privileged access (SOX):** outlier detection (PCA, K-Means, logistic regression) that found and removed excess privileged access, bringing the bank into SOX compliance.'
+          - '**Role mining (SOX):** ensemble of clustering and binary classifiers that remediated privileged access to business applications.'
+          - '**Cyber data platform:** architected the cyber data warehouse and Hadoop data lake, with batch, streaming and real-time pipelines from Splunk, ServiceNow, Oracle IAM, Active Directory and SCCM.'
+          - '**Vulnerability remediation:** high-performance ETL over Qualys data that recommended the best fix per finding (GPO registry keys, patching, file removal, port blocking).'
+          - '**Data protection:** Titus coverage pipeline that reached 100% of the bank''s assets and pinpointed client, collector, configuration and database issues.'
+          - '**Compliance ML:** Python models that closed findings across IAM, cyber operations, threat management, IBM z/OS mainframe security, DLP, vulnerability management and cryptography.'
+          - '**Control automation:** software that strengthened internal controls by orchestrating ServiceNow, Active Directory, SCCM, SQL, RSA Archer and Splunk.'
+
+    patents:
+      - name: '[Inline Ransomware Detection via Server Message Block (SMB) Traffic](https://patents.google.com/patent/US12445484B2/en)'
+        location: US 12445484 B2
+        date: 2025-10
+        summary: Palo Alto Networks. Continuation pending.
+      - name: '[Software Bill of Materials and Vulnerability Management via Deep Packet Inspection](https://patents.google.com/patent/US12470588B2/en)'
+        location: US 12470588 B2
+        date: 2025-11
+        summary: Palo Alto Networks.
+      - name: '[Device Type Discovery Based on Network Address Translated Network Traffic](https://patents.google.com/patent/US12652224B2/en)'
+        location: US 12652224 B2
+        date: 2026-06
+        summary: Palo Alto Networks.
+
+    Talks & Publications:
+      - name: '[Role Mining for IAM and App Security](https://docs.google.com/presentation/d/1-ycXYQZCkUKhxCE5jdcms9oRUY0CNpWr/edit?usp=sharing)'
+        location: '[OWASP Bay Area meetup](https://www.linkedin.com/posts/somurzakov_machinelearning-streamlit-iam-ugcPost-7351421898141913089-5uys/)'
+        date: 2025-07
+        summary: Applied matrix factorization, the technique behind the Netflix Prize solutions, to mining roles from access data in identity and access management.
+      - name: 'Zero-Trust Access at Roblox with HashiCorp Boundary'
+        location: '[HashiCorp Strategy Day](https://www.linkedin.com/posts/somurzakov_what-a-great-day-at-hashicorp-bay-area-strategy-activity-7086950981384486913-Iso7/)'
+        date: 2023-07
+        summary: Invited talk on rolling out Boundary at Roblox and building custom authorization for it.
+      - name: '[CVE-2021-28372: How a Vulnerability in Third-Party Technology Is Leaving Many IP Cameras and Surveillance Systems Vulnerable](https://unit42.paloaltonetworks.com/iot-supply-chain-cve-2021-28372/)'
+        location: Unit 42
+        date: 2022-03
+        summary: Traced how the ThroughTek Kalay P2P SDK flaw (CVSS 9.6) exposes IP cameras and surveillance systems, and what it means for IoT supply-chain risk.
+
+    skills:
+      - label: Languages
+        details: Python, Go, SQL, C++, Kotlin, Node.js
+      - label: Identity & Security
+        details: AuthN/AuthZ, Open Policy Agent, ABAC, Entra ID federation, zero-trust access, identity-aware proxies, bastions, security architecture review, AI-assisted security review, post-quantum cryptography, software supply-chain security, detection engineering, threat research, DPI
+      - label: Infra, Data & ML
+        details: Kubernetes, Traefik, JFrog Artifactory, SonarQube, Kargo, Harness, multi-region active-active, Kafka, Flink, Airflow, AWS Athena, Hadoop, Splunk, XGBoost, anomaly detection
+
+    education:
+      - institution: Duke University, The Fuqua School of Business
+        area: Decision Sciences
+        degree: MBA
+        location: Durham, NC
+        date: "Class of 2017"
+      - institution: American University of Central Asia
+        area: Accounting and MIS
+        degree: BA
+        location: Bishkek, Kyrgyzstan
+        date: "Class of 2009"
+
+design:
+  theme: classic
+  page:
+    size: us-letter
+    top_margin: 0.5in
+    bottom_margin: 0.45in
+    left_margin: 0.55in
+    right_margin: 0.55in
+    show_footer: true
+    show_top_note: false
+  colors:
+    name: rgb(20, 45, 85)
+    headline: rgb(70, 70, 70)
+    connections: rgb(20, 45, 85)
+    section_titles: rgb(20, 45, 85)
+    links: rgb(20, 45, 85)
+  typography:
+    font_size:
+      body: 10pt
+      name: 26pt
+  header:
+    space_below_name: 0.35cm
+    space_below_headline: 0.3cm
+    space_below_connections: 0.35cm
+  section_titles:
+    space_above: 0.35cm
+    space_below: 0.2cm
+  sections:
+    space_between_regular_entries: 0.7em
+    show_time_spans_in: []
+  entries:
+    allow_page_break: true
+  templates:
+    education_entry:
+      main_column: |-
+        **INSTITUTION**, AREA
+        SUMMARY
+        HIGHLIGHTS
+      degree_column: '**DEGREE**'
+      date_and_location_column: DATE
+    footer: '*Sultan Omurzakov · Page PAGE_NUMBER of TOTAL_PAGES*'
+
+locale:
+  language: english
+
+settings:
+  current_date: today
+  render_command:
+    output_folder: output
+    dont_generate_html: true
+    dont_generate_png: true
+  pdf_title: Sultan Omurzakov - CV

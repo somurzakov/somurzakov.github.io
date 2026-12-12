@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block description %}CV of {{ cv.name }}: {{ cv.headline }}{% endblock %}
+{% block content %}
+<header class="page-head cv-head">
+  <div>
+    <h1>{{ cv.name }}</h1>
+    <p class="headline">{{ cv.headline }}</p>
+  </div>
+  <a class="button" href="/assets/Omurzakov_Sultan_CV.pdf">Download PDF</a>
+</header>
+
+{% for section in cv.sections %}
+<section class="cv-section" id="{{ section.id }}">
+  <h2 class="section-title">{{ section.title }}</h2>
+  {% set skills = section['items'] | selectattr('kind', 'equalto', 'skill') | list %}
+  {% if skills %}
+  <dl class="skills">
+    {% for s in skills %}<dt>{{ s.label | safe }}</dt><dd>{{ s.html | safe }}</dd>{% endfor %}
+  </dl>
+  {% endif %}
+  {% for item in section['items'] if item.kind != 'skill' %}
+    {% if item.kind == 'text' %}
+    <p>{{ item.html | safe }}</p>
+    {% else %}
+    <article class="cv-entry">
+      <div class="cv-entry-head">
+        <h3>{{ item.title | safe }}{% if item.subtitle %}<span class="sub">{{ item.subtitle | safe }}</span>{% endif %}</h3>
+        <p class="meta">{% if item.where %}<span>{{ item.where | safe }}</span>{% endif %}{% if item.when %}<span>{{ item.when }}</span>{% endif %}</p>
+      </div>
+      {% if item.html %}<p>{{ item.html | safe }}</p>{% endif %}
+      {% if item.bullets %}
+      <ul>{% for b in item.bullets %}<li>{{ b | safe }}</li>{% endfor %}</ul>
+      {% endif %}
+    </article>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}
