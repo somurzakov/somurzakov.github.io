@@ -58,6 +58,13 @@ main.wrap { padding-top: 2.75rem; padding-bottom: 4rem; }
 /* Home */
 .intro { margin-bottom: 3rem; }
 .headline { color: var(--muted); margin: 0 0 1.5rem; font-size: 1.05rem; }
+.intro-head { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.75rem; }
+.intro-head .headline { margin: 0; }
+.avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); }
+@media (max-width: 600px) {
+  .intro-head { gap: 1rem; }
+  .avatar { width: 84px; height: 84px; }
+}
 .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.75rem; }
 .button {
   display: inline-block; padding: .55rem 1rem; border-radius: 8px;

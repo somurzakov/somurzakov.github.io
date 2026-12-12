@@ -1,8 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="intro">
-  <h1>{{ cv.name }}</h1>
-  <p class="headline">{{ cv.headline }}</p>
+  <div class="intro-head">
+    <img class="avatar" src="/assets/photo.jpg" alt="Photo of {{ cv.name }}" width="112" height="112">
+    <div>
+      <h1>{{ cv.name }}</h1>
+      <p class="headline">{{ cv.headline }}</p>
+    </div>
+  </div>
   <div class="prose">
     {{ about_html | safe }}
   </div>
