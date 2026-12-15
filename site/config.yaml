@@ -4,6 +4,9 @@ url: https://somurzakov.github.io
 description: Security engineer. Platform security, identity and authorization, supply chain.
 author: Sultan Omurzakov
 
+# Google Tag Manager container; remove the line to turn tracking off.
+google_tag_id: GTM-K3ZT7LFC
+
 # Shown in the header and footer. Remove any you don't want public.
 links:
   - label: GitHub

@@ -22,6 +22,16 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  {% if site.google_tag_id %}
+  <script async src="https://www.googletagmanager.com/gtm.js?id={{ site.google_tag_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // Start event from Google's standard GTM snippet; GTM's "All Pages" trigger fires on it.
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  {% endif %}
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css?v={{ css_version }}">
   <link rel="stylesheet" href="/assets/pygments.css">
