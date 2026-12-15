@@ -1,0 +1,336 @@
+---
+title: "Kyrgyz banks' FX windfall since 2022, and what sanctions did to it"
+date: 2026-12-15
+summary: Since 2022, currency and cross-border business has earned Kyrgyz banks about 113 bn som above their pre-war pace. Sanctions have hit five banks one by one, but the sector-wide flow hasn't stopped.
+categories: [kyrgyzstan, economics]
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyrgyz banks' FX windfall since 2022 · Sultan Omurzakov</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b10,#e9ecf6);--mute:light-dark(#4a5068,#a3aac2);
+--pale:light-dark(#eef2ff,#131a31);--line:light-dark(#d6dcf0,#27304f);
+--co:light-dark(#1240e0,#6d8bff);--co2:light-dark(#9db0f5,#34459a);--base:light-dark(#b9c0d4,#3a425e);
+--red:light-dark(#d9102f,#ff5c70);--org:light-dark(#e86a00,#ff9a3c);--amb:light-dark(#c99700,#f2c33d);--grey:light-dark(#8a91a8,#6f7795)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,3vw,34px);max-width:28ch}
+h3{font-size:19px;line-height:1.2}
+p{margin:.5em 0;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.strip{background:#1240e0;color:#fff}
+.strip p{color:#dfe6ff}
+.strip .note{font-size:14px}
+.pale{background:var(--pale)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:rgba(255,255,255,.25);margin-top:26px;border:1px solid rgba(255,255,255,.25)}
+.fig{background:#1240e0;padding:14px 16px}
+.fig b{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif;color:#fff}
+.fig span{font-size:14px;color:#dfe6ff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+button.chip{font:500 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+button.chip:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+label.tog{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px;color:var(--mute);cursor:pointer}
+label.tog input{width:20px;height:20px;accent-color:var(--co)}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--mute);font:13px Inter,sans-serif}
+.chart .val{fill:var(--ink);font-weight:600}
+.chart .ev{fill:var(--red);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:8px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .1s;z-index:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{border-top:3px solid var(--ink);padding-top:12px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;font-size:15px;margin-top:10px}
+.kv b{font-family:"Space Grotesk",sans-serif;font-size:17px;text-align:right}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;color:#fff}
+.t-sanctioned{background:var(--red)}.t-high{background:var(--org)}.t-elevated{background:var(--amb);color:#1a1400}.t-moderate{background:var(--co)}.t-low{background:var(--grey)}.t-none{background:var(--grey)}
+.bars{display:grid;gap:12px;margin-top:14px}
+.br{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.br .tr{display:grid;gap:3px}
+.br .a{height:14px;background:var(--co);border-radius:2px}
+.br .b{height:8px;background:var(--base);border-radius:2px}
+.br em{font-style:normal;text-align:right;font-family:"Space Grotesk",sans-serif;font-size:15px}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin-top:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}
+.pale .card{border-color:transparent}
+.mini{display:flex;align-items:flex-end;gap:10px;height:130px;margin:14px 0 6px}
+.mini div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--mute);gap:4px}
+.mini span.bar{width:100%;background:var(--co);border-radius:3px 3px 0 0;min-height:2px}
+.mini span.after{background:var(--red)}
+.mini strong{font:600 14px "Space Grotesk",sans-serif;color:var(--ink)}
+.verdict{font-weight:600}
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.risk .card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.risk ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.risk li{margin:4px 0}
+.small{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+a{color:var(--co)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.src li{margin:3px 0;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.br{grid-template-columns:84px minmax(0,1fr) 78px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band strip">
+<div class="in">
+<h1>Since 2022, FX and cross-border business has earned Kyrgyz banks about 113 bn som above their pre-war pace</h1>
+<p>Sanctions have since hit five banks one by one. The sector-wide flow has not stopped: in the first nine months of 2026 alone, the net result from FX and other non-interest business (42 bn som) already matched all of 2025.</p>
+<div class="figs">
+<div class="fig"><b>6.5×</b><span>sector net profit, 2022 vs 2021 (3.6 → 23.2 bn som)</span></div>
+<div class="fig"><b>≈113 bn</b><span>net non-interest result above the 2019–21 average, 2022–25</span></div>
+<div class="fig"><b>8.6×</b><span>non-resident deposits, Dec 2021 → Sep 2026 (13.5 → 116 bn)</span></div>
+<div class="fig"><b>5 banks</b><span>under EU transaction bans by Aug 2026; EU envoys agreed one more Kyrgyz institution on 11 Dec (not yet named)</span></div>
+</div>
+<p class="note">Sources: National Bank of the Kyrgyz Republic (NBKR) sector data; banks' own December and Q3 2026 reports. Figures in som; 9M 2026 is year-to-date to 30 Sep 2026.</p>
+</div>
+</header>
+
+<section class="band" id="sector">
+<div class="in">
+<h2>The windfall arrived in 2022 and is still growing</h2>
+<p>Bars show the sector's net result from non-interest business (mostly FX gains, plus fees), split into the pre-war average and the extra above it. The line is net profit. Red marks are sanctions on Kyrgyz banks.</p>
+<div class="ctrls" role="group" aria-label="Sector metric">
+<button class="chip" id="m-nn" aria-pressed="true">Net non-interest result</button>
+<button class="chip" id="m-nr" aria-pressed="false">Non-resident deposits</button>
+<button class="chip" id="m-nos" aria-pressed="false">Nostro balances abroad</button>
+<label class="tog"><input type="checkbox" id="ann"> Annualise 9M 2026</label>
+</div>
+<div class="chart" id="c-sec"><svg id="s-sec" height="380" role="img" aria-label="Sector chart"></svg><div class="tip" id="tip1"></div></div>
+<div class="legend" id="lg-sec"></div>
+</div>
+</section>
+
+<section class="band pale" id="banks">
+<div class="in">
+<h2>Bank by bank: who leaned hardest on FX</h2>
+<p>Pick a bank to see its FX income and how much of its core income (interest + fees + FX) came from currency business. Red lines mark sanctions on that bank.</p>
+<div class="ctrls" role="group" aria-label="Bank" id="bank-btns"></div>
+<div class="ctrls" role="group" aria-label="Bank metric">
+<button class="chip" id="b-fx" aria-pressed="true">FX income</button>
+<button class="chip" id="b-share" aria-pressed="false">FX share of core income</button>
+<button class="chip" id="b-fee" aria-pressed="false">Net fee income</button>
+<button class="chip" id="b-np" aria-pressed="false">Net profit</button>
+</div>
+<div class="two">
+<div class="chart" id="c-bank"><svg id="s-bank" height="340" role="img" aria-label="Bank chart"></svg><div class="tip" id="tip2"></div></div>
+<div class="panel" id="bank-panel"></div>
+</div>
+<h3 style="margin-top:34px">Extra FX income above each bank's 2021 level, 2022–25, against its total net profit</h3>
+<p class="small">Blue: FX income above the 2021 level, summed over 2022–25. Grey: net profit over the same years. Where blue is longer than grey, FX gains exceed everything the bank kept as profit. Only banks with a 2021 report are shown. Bakai has no 2021 report, but its audited FX (trading) income was 6.8 bn in 2022 and 8.5 bn in 2025, about 1.9× its net profit over 2022–25. Optima's 2021 base is on the IFRS basis and its later years on the regulatory basis.</p>
+<div class="bars" id="wind"></div>
+</div>
+</section>
+
+<section class="band" id="stopped">
+<div class="in">
+<h2>Did sanctions stop it? For one bank, yes. For the sector, no.</h2>
+<p>Before and after each listing. Blue bars are before; red bars are the period after the sanction took effect.</p>
+<div class="ba" id="ba"></div>
+<h3 style="margin-top:30px">Sanctions on Kyrgyz banks so far</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Date</th><th>Bank</th><th>Who</th><th>Stated basis</th></tr></thead>
+<tbody id="evt"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band pale" id="risk">
+<div class="in">
+<h2>Banks at risk in the next EU package</h2>
+<p>The EU's draft 22nd package is classified. On 8 Dec 2026 Kyrgyzstan's foreign minister said one or two more banks could be included, and Akchabar reported the main target is an unnamed "leading private bank" processing crypto transactions popular with Russian clients. On 11 Dec EU ambassadors reportedly agreed the package: a transaction ban on one unnamed Kyrgyz financial institution, and EU-wide restrictions on Kyrgyz crypto-service providers. Foreign ministers were due to adopt it on 14 Dec; that is not confirmed here. On 13 Dec Mbank's majority shareholder told customers there was "no signed EU decision", and that any ban would only affect payments in Europe. The screen below ranks exposure to the criteria the EU has actually used. It is not evidence of wrongdoing.</p>
+<p><b>Strongest signal:</b> seven banks kept servicing Russia's Mir cards in 2022 after most stopped. Five of those seven are now EU-sanctioned. The other two are KKB and RSK Bank, now renamed Eldik Bank.</p>
+<div class="ctrls" role="group" aria-label="Watch level filter" id="rf"></div>
+<div class="risk" id="rk"></div>
+</div>
+</section>
+
+<section class="band" id="method">
+<div class="in">
+<h2>How these numbers were built</h2>
+<p><b>Windfall:</b> the sector's non-interest income minus non-interest expenses, less the 2019–21 average of 6.1 bn som a year. It includes growth that would have happened anyway, so treat it as an upper bound on the sanctions-era effect. Over 2022–25 it is about 113 bn som, close to the sector's entire net profit for those years (111.5 bn).</p>
+<p><b>Bank figures:</b> read from each bank's published December reports and audited statements (IFRS for most; Optima 2022–25 on the NBKR basis). Bakai 2022–25 uses its audited separate IFRS statements, and its FX figure is net trading income; its 9M 2026 figure is on the NBKR basis. KICB reports in US dollars: balance sheets are converted at the NBKR year-end rate and income at the annual average, and its FX gain is measured against the dollar. Mbank, Eldik and Bakai loans are net of provisions. FX income is the net gain on FX operations (Capital Bank 2021–22: net trading income). O!Bank's 2024 P&L is blank because its 2025 report repeats 2023 figures. KKB's earlier P&L was not collected.</p>
+<p><b>Not covered at bank level:</b> Keremet, Tolubay and EcoIslamicBank (all sanctioned), Bank Asia, FinanceCreditBank and ABank. Eldik Bank has published only H1 2026 so far. Sector totals include every bank.</p>
+<p><b>FX income is a weak signal on its own:</b> legitimate remittance and currency-exchange business looks the same. Sanctions details come from news reports; confirm them against the EU Official Journal, the OFAC SDN list and the UK sanctions list before citing.</p>
+<details><summary>Sources</summary>
+<ul class="src">
+<li><a href="https://www.nbkr.kg/index1.jsp?item=1485&lang=RUS">NBKR – consolidated P&L and loan classification</a></li>
+<li><a href="https://www.nbkr.kg/index1.jsp?item=1484&lang=RUS">NBKR – consolidated balance sheet of commercial banks</a></li>
+<li><a href="https://www.consilium.europa.eu/en/press/press-releases/2026/07/23/21st-package-of-sanctions-eu-hits-russian-energy-financial-services-and-crypto-hard/">Council of the EU – 21st package</a></li>
+<li><a href="https://www.akchabar.kg/en/news/es-vvel-sanktsii-protiv-banka-kirgizstana-i-14-kriptoplatform-mchbxrcvpybuzckh">Akchabar – EcoIslamicBank listed</a></li>
+<li><a href="https://www.akchabar.kg/en/news/es-vvodit-zapret-na-tranzaktsii-s-dvumya-bankami-kirgizstana-v-ramkakh-20-go-paketa-sanktsij-cauowvxmzxzmedfr">Akchabar – EU 20th package: Keremet and Capital Bank</a></li>
+<li><a href="https://24.kg/english/348313_EU_sanctions_against_Russia_Banks_from_Kyrgyzstan_Tajikistan_included_in_list/">24.kg – EU 19th package: Tolubay and ESB</a></li>
+<li><a href="https://www.occrp.org/en/news/us-sanctions-kyrgyz-bank-over-alleged-russian-sanctions-violations">OCCRP – US sanctions Keremet Bank</a></li>
+<li><a href="https://www.gov.uk/government/news/uk-targets-sanctions-circumvention-and-crypto-networks-exploited-by-russia">UK government – sanctions on Capital Bank, Aug 2025</a></li>
+<li><a href="https://www.akchabar.kg/en/news/uzhe-v-chetverg-es-obsudit-sankcii-protiv-odnogo-iz-krupnejshih-bankov-kyrgyzstana">Akchabar – EU to discuss one of Kyrgyzstan's largest banks</a></li>
+<li><a href="https://timesca.com/kyrgyzstan-sanctions-eu-bank-restrictions/">Times of Central Asia – EU sanctions could extend to two more banks</a></li>
+<li><a href="https://en.fergana.agency/news/151748/">Fergana – who the EU could target in its 22nd package</a></li>
+<li><a href="https://economist.kg/en/eu-envoys-agree-22nd-sanctions-package-kyrgyz-entity/">economist.kg – EU envoys agree 22nd package targeting a Kyrgyz financial institution</a></li>
+<li><a href="https://economist.kg/en/babanov-addresses-potential-eu-sanctions-mbank-app/">economist.kg – Mbank shareholder addresses potential EU sanctions</a></li>
+<li><a href="https://economist.kg/en/eu-may-extend-sanctions-to-kyrgyzstan-crypto-sector/">economist.kg – EU could extend sanctions to Kyrgyzstan's crypto sector</a></li>
+<li><a href="https://www.nbkr.kg/index1.jsp?item=1562&lang=ENG">NBKR – official USD exchange rates (KICB conversion)</a></li>
+<li><a href="https://interfax.com/newsroom/top-stories/84663/">Interfax – Kyrgyz banks suspend Mir cards</a></li>
+<li><a href="https://timesca.com/in-fear-of-sanctions-kyrgyz-banks-shun-russian-cards/">Times of Central Asia – Kyrgyz banks shun Russian cards</a></li>
+<li><a href="https://en.odfoundation.eu/content/uploads/2025/03/04.03.2025_bakai_odf_report_fin-2.pdf">Open Dialogue Foundation – Bakai report, Mar 2025</a></li>
+<li><a href="https://24.kg/english/369379_Brussels_court_clears_Kyrgyz_bank_as_sanctions_evasion_allegations_collapse">24.kg – Brussels court rules for Bakai</a></li>
+</ul>
+</details>
+</div>
+</section>
+
+<script>
+{
+const D={"banks":[{"name":"Bai-Tushum","status":"low","d":{"2021":{"fx":49.9,"nii":719.4,"fee":62.1,"np":36.6,"ta":9228.9,"dep":5706.0},"2022":{"fx":520.6,"nii":650.7,"fee":-7.6,"np":169.5,"ta":9923.9,"dep":7105.1},"2023":{"fx":198.5,"nii":776.6,"fee":68.1,"np":120.7,"ta":9993.9,"dep":7608.5},"2024":{"fx":514.6,"nii":909.3,"fee":115.6,"np":173.9,"ta":11588.9,"dep":8637.0},"2025":{"fx":442.1,"nii":865.3,"fee":115.0,"np":73.8,"ta":13771.2,"dep":10728.1},"9M 2026":{"fx":663.6,"nii":671.2,"fee":19.5,"np":167.4,"ta":15740.8,"dep":12622.8}}},{"name":"Bakai","status":"elevated","d":{"2022":{"fx":6824.0,"nii":1254.8,"fee":439.4,"np":4910.2,"ta":52185.4,"dep":38791.2},"2023":{"fx":4297.7,"nii":2084.6,"fee":554.4,"np":2457.7,"ta":74044.3,"dep":56983.2},"2024":{"fx":7766.2,"nii":2853.8,"fee":-1440.3,"np":3619.9,"ta":91679.1,"dep":71652.3},"2025":{"fx":8513.1,"nii":4951.4,"fee":-2172.5,"np":3482.5,"ta":120454.3,"dep":94188.2},"9M 2026":{"fx":11908.2,"nii":4743.5,"fee":2.9,"np":4106.7,"ta":152653.9,"dep":119917.4}}},{"name":"Capital Bank","status":"sanctioned","d":{"2021":{"fx":61.6,"nii":180.8,"fee":52.5,"np":58.7,"ta":3134.2,"dep":1863.9},"2022":{"fx":514.5,"nii":203.7,"fee":45.8,"np":315.8,"ta":3999.7,"dep":2104.9},"2023":{"fx":142.8,"nii":269.6,"fee":85.9,"np":73.8,"ta":4854.3,"dep":2751.8},"2024":{"fx":292.2,"nii":307.5,"fee":94.4,"np":241.5,"ta":5532.9,"dep":2502.9},"2025":{"fx":757.1,"nii":397.9,"fee":1142.0,"np":436.8,"ta":11139.7,"dep":4276.5},"9M 2026":{"fx":541.7,"nii":524.5,"fee":2215.1,"np":674.6,"ta":11193.5,"dep":3333.1}}},{"name":"Demir","status":"low","d":{"2021":{"fx":353.2,"nii":1047.2,"fee":352.8,"np":517.0,"ta":30539.7,"dep":25784.5},"2022":{"fx":1799.8,"nii":1560.6,"fee":661.8,"np":2221.1,"ta":48863.6,"dep":41471.6},"2023":{"fx":1325.0,"nii":2545.4,"fee":689.6,"np":2489.8,"ta":55445.1,"dep":43178.2},"2024":{"fx":1077.5,"nii":3102.6,"fee":405.6,"np":2070.3,"ta":67642.8,"dep":52587.0},"2025":{"fx":986.6,"nii":3764.3,"fee":287.2,"np":2455.8,"ta":80215.9,"dep":59795.1},"9M 2026":{"fx":496.9,"nii":3180.2,"fee":293.7,"np":1417.6,"ta":87161.6,"dep":68890.0}}},{"name":"Dos-Credobank","status":"moderate","d":{"2021":{"fx":254.5,"nii":357.6,"fee":209.6,"np":133.3,"ta":6246.8,"dep":4698.3},"2022":{"fx":1218.8,"nii":523.1,"fee":269.4,"np":830.2,"ta":8737.1,"dep":5790.4},"2023":{"fx":494.4,"nii":666.1,"fee":268.0,"np":266.1,"ta":11603.3,"dep":8383.4},"2024":{"fx":677.0,"nii":803.5,"fee":247.0,"np":260.7,"ta":12896.6,"dep":9308.1},"2025":{"fx":716.2,"nii":1135.2,"fee":71.7,"np":207.7,"ta":16834.1,"dep":11365.2},"9M 2026":{"fx":654.2,"nii":1376.9,"fee":-37.9,"np":195.6,"ta":22110.6,"dep":14568.2}}},{"name":"ESB","status":"sanctioned","d":{"2021":{"fx":null,"nii":44.8,"fee":null,"np":35.3,"ta":550.0,"dep":45.6},"2022":{"fx":70.5,"nii":56.9,"fee":15.9,"np":59.6,"ta":588.9,"dep":29.6},"2023":{"fx":15.1,"nii":71.5,"fee":188.7,"np":153.3,"ta":1293.5,"dep":300.8},"2024":{"fx":261.1,"nii":138.1,"fee":112.7,"np":152.3,"ta":2559.0,"dep":1288.8},"2025":{"fx":1361.3,"nii":232.9,"fee":-424.5,"np":430.8,"ta":3135.4,"dep":1326.4},"9M 2026":{"fx":113.7,"nii":287.8,"fee":620.2,"np":238.0,"ta":9694.2,"dep":6930.1}}},{"name":"FINCA","status":"low","d":{"2021":{"fx":42.9,"nii":1617.4,"fee":30.7,"np":530.6,"ta":10497.9,"dep":5754.9},"2022":{"fx":349.7,"nii":1702.7,"fee":53.3,"np":694.6,"ta":13507.4,"dep":8784.2},"2023":{"fx":146.6,"nii":1792.8,"fee":44.8,"np":355.8,"ta":14219.5,"dep":9370.4},"2024":{"fx":249.2,"nii":1920.3,"fee":-24.7,"np":470.5,"ta":16311.5,"dep":10427.4},"2025":{"fx":341.6,"nii":2139.0,"fee":-53.7,"np":526.0,"ta":19918.0,"dep":11987.9},"9M 2026":{"fx":552.3,"nii":1631.5,"fee":-254.5,"np":391.2,"ta":24156.4,"dep":14329.9}}},{"name":"KSB","status":"moderate","d":{"2021":{"fx":33.0,"nii":133.1,"fee":89.5,"np":96.1,"ta":3577.9,"dep":2249.0},"2022":{"fx":723.4,"nii":139.4,"fee":-127.9,"np":436.5,"ta":4912.4,"dep":3399.4},"2023":{"fx":212.0,"nii":157.5,"fee":100.7,"np":210.9,"ta":6007.0,"dep":4370.3},"2024":{"fx":550.9,"nii":207.9,"fee":28.9,"np":307.0,"ta":9032.5,"dep":6946.9},"2025":{"fx":501.1,"nii":221.3,"fee":170.6,"np":273.2,"ta":11678.6,"dep":9325.8},"9M 2026":{"fx":623.5,"nii":295.9,"fee":-75.6,"np":220.7,"ta":19805.1,"dep":16557.8}}},{"name":"Kompanion","status":"low","d":{"2021":{"fx":169.8,"nii":1494.5,"fee":128.6,"np":425.4,"ta":11894.1,"dep":6466.8},"2022":{"fx":1125.6,"nii":1772.0,"fee":169.3,"np":1189.0,"ta":15388.8,"dep":9066.9},"2023":{"fx":504.3,"nii":2202.0,"fee":98.8,"np":867.8,"ta":19586.8,"dep":12684.9},"2024":{"fx":629.6,"nii":2748.3,"fee":177.5,"np":710.3,"ta":26334.1,"dep":17119.3},"2025":{"fx":950.7,"nii":3692.1,"fee":317.0,"np":822.6,"ta":43867.4,"dep":32832.4},"9M 2026":{"fx":1579.8,"nii":3737.2,"fee":-80.4,"np":1172.6,"ta":53006.6,"dep":40685.2}}},{"name":"KKB","status":"high","d":{"2024":{"fx":null,"nii":null,"fee":null,"np":null,"ta":8350.6,"dep":6209.6},"2025":{"fx":null,"nii":null,"fee":null,"np":-271.9,"ta":7765.2,"dep":5340.4},"9M 2026":{"fx":448.8,"nii":251.6,"fee":25.6,"np":307.6,"ta":8927.5,"dep":5993.0}}},{"name":"O!Bank","status":"low","d":{"2021":{"fx":122.8,"nii":838.9,"fee":55.5,"np":214.7,"ta":16391.3,"dep":7383.9},"2022":{"fx":850.8,"nii":875.3,"fee":33.8,"np":620.6,"ta":17339.2,"dep":8541.2},"2023":{"fx":373.5,"nii":893.4,"fee":28.0,"np":373.7,"ta":18061.2,"dep":10285.1},"2024":{"fx":null,"nii":null,"fee":null,"np":null,"ta":22847.8,"dep":14673.2},"2025":{"fx":311.1,"nii":1957.6,"fee":254.5,"np":221.0,"ta":34695.6,"dep":26931.7},"9M 2026":{"fx":437.0,"nii":1410.0,"fee":689.6,"np":30.2,"ta":32983.7,"dep":22974.7}}},{"name":"Optima","status":"moderate","d":{"2021":{"fx":524.4,"nii":2477.6,"fee":308.3,"np":1232.9,"ta":72422.9,"dep":58607.7},"2022":{"fx":2290.4,"nii":2888.9,"fee":415.1,"np":1868.2,"ta":46856.0,"dep":34715.6},"2023":{"fx":1332.9,"nii":3849.8,"fee":678.4,"np":2956.7,"ta":56600.9,"dep":42330.1},"2024":{"fx":1784.6,"nii":4288.8,"fee":792.8,"np":2234.9,"ta":70195.0,"dep":52182.0},"2025":{"fx":3016.9,"nii":4564.3,"fee":569.0,"np":2411.7,"ta":80287.9,"dep":60583.9},"9M 2026":{"fx":3250.3,"nii":4967.4,"fee":630.6,"np":2767.8,"ta":102052.9,"dep":80476.4}}},{"name":"Mbank","status":"high","d":{"2021":{"fx":426.1,"nii":1173.7,"fee":87.4,"np":296.3,"ta":21812.8,"dep":17040.2},"2022":{"fx":4277.2,"nii":1725.5,"fee":-165.7,"np":2890.0,"ta":38709.9,"dep":29975.9},"2023":{"fx":5032.6,"nii":3694.1,"fee":899.0,"np":3738.3,"ta":60608.4,"dep":46268.2},"2024":{"fx":7794.9,"nii":6181.6,"fee":709.6,"np":6550.7,"ta":100058.7,"dep":74397.9},"2025":{"fx":4948.9,"nii":12123.7,"fee":1851.1,"np":7466.4,"ta":169460.0,"dep":130753.9},"9M 2026":{"fx":3367.6,"nii":11477.6,"fee":1826.8,"np":5290.8,"ta":194258.6,"dep":153985.7}}},{"name":"Eldik (ex-RSK)","status":"high","d":{"2021":{"fx":200.8,"nii":1481.1,"fee":374.1,"np":443.3,"ta":34235.9,"dep":23081.5},"2022":{"fx":705.4,"nii":2290.5,"fee":456.6,"np":1280.5,"ta":52378.1,"dep":36756.1},"2023":{"fx":1481.1,"nii":3556.1,"fee":722.0,"np":2496.4,"ta":70512.4,"dep":50159.7},"2024":{"fx":4778.9,"nii":4922.0,"fee":868.9,"np":5872.8,"ta":99256.5,"dep":66842.4},"2025":{"fx":3801.6,"nii":6666.0,"fee":834.6,"np":5998.6,"ta":267222.7,"dep":160276.8}},"h1":{"fx":1395.4,"fxprev":2103.8,"np":2493.9,"ta":276600.4}},{"name":"KICB","status":"moderate","d":{"2021":{"fx":246.1,"nii":1612.6,"fee":228.9,"np":441.7,"ta":39903.3,"dep":26223.9},"2022":{"fx":1129.9,"nii":1787.7,"fee":371.6,"np":959.4,"ta":47643.8,"dep":32919.7},"2023":{"fx":1196.0,"nii":2631.9,"fee":449.9,"np":2034.8,"ta":55644.4,"dep":36337.2},"2024":{"fx":1312.2,"nii":3072.8,"fee":285.7,"np":2040.4,"ta":75975.3,"dep":55810.6},"2025":{"fx":1566.1,"nii":3883.9,"fee":381.0,"np":2543.0,"ta":87971.7,"dep":66215.1},"9M 2026":{"fx":1531.7,"nii":3863.8,"fee":319.3,"np":2396.7,"ta":95281.6,"dep":70030.1}}}],"sector":{"2019":{"nonii":10.5,"nonix":5.5,"nii":15.5,"np":2.9,"nr":10.6,"nos":12.8,"ta":249.0},"2020":{"nonii":17.4,"nonix":11.1,"nii":15.6,"np":2.3,"nr":11.6,"nos":22.6,"ta":289.3},"2021":{"nonii":17.5,"nonix":10.4,"nii":17.3,"np":3.6,"nr":13.5,"nos":37.6,"ta":361.1},"2022":{"nonii":80.3,"nonix":47.5,"nii":23.0,"np":23.2,"nr":49.6,"nos":71.1,"ta":482.2},"2023":{"nonii":74.4,"nonix":50.7,"nii":34.3,"np":24.2,"nr":62.2,"nos":62.9,"ta":614.3},"2024":{"nonii":93.4,"nonix":55.3,"nii":42.1,"np":31.1,"nr":75.4,"nos":79.2,"ta":815.6},"2025":{"nonii":117.3,"nonix":74.6,"nii":56.1,"np":33.0,"nr":95.9,"nos":99.0,"ta":1211.2},"9M 2026":{"nonii":141.4,"nonix":99.1,"nii":55.8,"np":27.3,"nr":116.0,"nos":87.4,"ta":1425.0}}};
+const YRS=['2019','2020','2021','2022','2023','2024','2025','9M 2026'];
+const BY=['2021','2022','2023','2024','2025','9M 2026'];
+const BASE=6.1;
+const EV=[
+ {t:2025.04,d:'15 Jan 2025',bank:'Keremet Bank',who:'US (OFAC)',why:'Cross-border transfers for Promsvyazbank',short:'Keremet (US)'},
+ {t:2025.63,d:'20 Aug 2025',bank:'Capital Bank of Central Asia',who:'UK',why:'A7 / A7A5 rouble-stablecoin network',short:'Capital (UK)',b:'Capital Bank'},
+ {t:2025.86,d:'12 Nov 2025',bank:'Tolubay Bank, Eurasian Savings Bank (ESB)',who:'EU (19th package, adopted 23 Oct)',why:'Sanctions circumvention',short:'Tolubay, ESB (EU)',b:'ESB'},
+ {t:2026.37,d:'14 May 2026',bank:'Keremet Bank, Capital Bank of Central Asia',who:'EU (20th package)',why:'SPFS connection / circumvention',short:'Keremet, Capital (EU)',b:'Capital Bank'},
+ {t:2026.62,d:'13 Aug 2026',bank:'EcoIslamicBank',who:'EU (21st package)',why:'Connected to Russia’s SPFS messaging system',short:'EcoIslamic (EU)'}
+];
+const RISK=[
+ {k:'Mbank',n:'Mbank (ex-Kyrgyzstan Bank)',l:'high',pts:['Largest private bank: 194 bn som of assets (Sep 2026), 8× its 2021 size','Named in Dec 2026 press as the possible 22nd-package target; its 93% shareholder publicly addressed possible EU sanctions on 13 Dec. Not confirmed','FX income rose 10× in 2022 (0.43 → 4.3 bn som), 73% of core income; peaked at 7.8 bn in 2024, then 4.9 bn in 2025 and 3.4 bn in 9M 2026']},
+ {k:'Eldik (ex-RSK)',n:'Eldik Bank (ex-RSK Bank)',l:'high',pts:['As RSK, one of the two Mir-servicing banks from 2022 not yet sanctioned','State-owned and now the largest bank: 277 bn som of assets after a 64 bn share issue in 2025','FX income 0.2 bn (2021) → 4.8 bn (2024), 45% of core income; H1 2026 down 34% year on year. Press reports it cut off 169 flagged companies in 2026']},
+ {k:'KKB',n:'Kyrgyzkommertsbank (KKB)',l:'high',pts:['One of the two Mir-servicing banks from 2022 not yet sanctioned','9M 2026 FX income 449 m som, more than its net profit (308 m)','Small: 8.9 bn som of assets; loss of about 272 m in 2025']},
+ {k:'Bakai',n:'Bakai Bank',l:'elevated',pts:['Second-largest private bank (152.7 bn som of assets)','Audited FX (trading) income 6.8 bn (2022) and 8.5 bn (2025), 62–85% of core income; 11.9 bn in 9M 2026 alone','Accused by the Open Dialogue Foundation (2023, 2025); Bakai sued and a Brussels court ruled for Bakai in Apr 2026']},
+ {k:'Optima',n:'Optima Bank',l:'moderate',pts:['Large private bank (102 bn som of assets)','FX income 0.5 bn (2021) → 2.3 bn (2022); 3.3 bn in 9M 2026; 23–41% of core income','No public allegations found']},
+ {k:'KICB',n:'KICB',l:'moderate',pts:['Large private bank (95 bn som of assets)','FX gain 4.6× in 2022 (0.25 → 1.13 bn som); 27–34% of core income since','9M 2026 FX income 1.5 bn vs net profit 2.4 bn']},
+ {k:'KSB',n:'KSB',l:'moderate',pts:['FX was 98% of core income in 2022, 56% in 2025','9M 2026 FX income 624 m vs net profit 221 m','No public allegations found']},
+ {k:'Dos-Credobank',n:'Dos-Credobank',l:'moderate',pts:['FX income 1.2 bn som in 2022, over twice its interest income','9M 2026 FX income 654 m vs net profit 196 m','No public allegations found']},
+ {k:'Demir',n:'Demir Bank',l:'low',pts:['FX share fell from 45% (2022) to 20% (2025)','Foreign-owned group; FX mostly retail and trade']},
+ {k:'Bai-Tushum',n:'Bai-Tushum',l:'low',pts:['FX income 2022–25 was 3.1× its net profit','Thin lending margins rather than unusual flows may explain it']},
+ {k:'',n:'Bank Asia, FinanceCreditBank, ABank',l:'none',pts:['Not screened: no financials collected (websites unreachable)','Could rank higher with data']}
+];
+const LV={sanctioned:'Sanctioned',high:'High',elevated:'Elevated',moderate:'Moderate',low:'Low–moderate',none:'Not screened'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,u)=>v==null?'n/a':(u==='%'?Math.round(v*100)+'%':(Math.abs(v)>=1000?(v/1000).toFixed(1)+' bn':Math.round(v)+' m'));
+const fmtB=v=>v==null?'n/a':v.toFixed(1)+' bn';
+function tipper(box,tip){return{show(e,h){tip.innerHTML=h;tip.style.opacity=1;const r=box.getBoundingClientRect();let x=e.clientX-r.left+12,y=e.clientY-r.top-10;const w=tip.offsetWidth;if(x+w>r.width)x=Math.max(0,e.clientX-r.left-w-12);tip.style.left=x+'px';tip.style.top=Math.max(0,y-tip.offsetHeight)+'px'},hide(){tip.style.opacity=0}}}
+function nice(m){const p=10**Math.floor(Math.log10(m||1));for(const k of[1,2,2.5,5,10])if(k*p>=m)return k*p;return 10*p}
+
+/* sector chart */
+let sm='nn',ann=false;
+const ssvg=$('s-sec'),T1=tipper($('c-sec'),$('tip1'));
+function secVals(){return YRS.map(y=>{const s=D.sector[y],f=(y==='9M 2026'&&ann)?4/3:1;
+ if(sm==='nn'){const nn=(s.nonii-s.nonix)*f,b=y==='9M 2026'&&!ann?BASE*.75:BASE;return{y,tot:nn,base:Math.min(b,nn),ex:Math.max(0,nn-b),np:s.np*f}}
+ return{y,tot:sm==='nr'?s.nr:s.nos}})}
+function drawSec(){
+ const W=ssvg.clientWidth||700,H=380,m={l:44,r:10,t:46,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const v=secVals(),mx=nice(Math.max(...v.map(d=>Math.max(d.tot,d.np||0)))*1.08);
+ const n=v.length,bw=iw/n,X=i=>m.l+bw*i+bw/2,Y=x=>m.t+ih-ih*x/mx;
+ let g='';
+ for(let k=0;k<=4;k++){const t=mx*k/4;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(t)+4}" text-anchor="end">${t}</text>`}
+ const evX=t=>{const i=t<2026?t-2020:6+(t-2026)/.75;return X(Math.min(i,7))};
+ EV.forEach((e,i)=>{const x=evX(e.t);g+=`<line x1="${x}" x2="${x}" y1="${m.t-8}" y2="${m.t+ih}" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${x}" cy="${m.t-8}" r="5" fill="var(--red)" data-e="${i}" tabindex="0"/>`});
+ v.forEach((d,i)=>{const x=X(i)-bw*.32,w=bw*.64,is9=d.y==='9M 2026';
+  if(sm==='nn'){g+=`<rect x="${x}" y="${Y(d.base)}" width="${w}" height="${Y(0)-Y(d.base)}" fill="var(--base)" data-i="${i}"/><rect x="${x}" y="${Y(d.base+d.ex)}" width="${w}" height="${Y(d.base)-Y(d.base+d.ex)}" fill="var(--co)" ${is9&&!ann?'fill-opacity=".65"':''} data-i="${i}"/>`}
+  else g+=`<rect x="${x}" y="${Y(d.tot)}" width="${w}" height="${Y(0)-Y(d.tot)}" fill="var(--co)" data-i="${i}"/>`;
+  if(bw>52||i%2===0||is9)g+=`<text class="val" x="${X(i)}" y="${Y(d.tot)-6}" text-anchor="middle">${d.tot.toFixed(0)}</text>`;
+  g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${bw<58&&is9?'9M 26':d.y}</text>`});
+ if(sm==='nn'){const pts=v.map((d,i)=>`${X(i)},${Y(d.np)}`).join(' ');g+=`<polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+v.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d.np)}" r="4" fill="var(--ink)"/>`).join('')}
+ g+=`<text x="${m.l}" y="14" class="val">bn som${sm==='nn'?'':' (end of period)'}</text>`;
+ ssvg.setAttribute('viewBox',`0 0 ${W} ${H}`);ssvg.innerHTML=g;
+ $('lg-sec').innerHTML=sm==='nn'?'<span><i style="background:var(--base)"></i>Pre-war average (6.1 bn a year)</span><span><i style="background:var(--co)"></i>Extra above it</span><span><i style="background:var(--ink);height:3px"></i>Net profit</span><span><i style="background:var(--red)"></i>Sanctions on Kyrgyz banks (hover)</span>':'<span><i style="background:var(--co)"></i>'+(sm==='nr'?'Deposits of non-residents':'Correspondent (nostro) accounts with foreign banks')+'</span><span><i style="background:var(--red)"></i>Sanctions on Kyrgyz banks (hover)</span>';
+ ssvg.querySelectorAll('[data-i]').forEach(el=>{const d=v[+el.dataset.i];el.addEventListener('pointermove',e=>T1.show(e,sm==='nn'?`<b>${d.y}</b><br>Net non-interest result: ${fmtB(d.tot)}<br>Extra above pre-war: ${fmtB(d.ex)}<br>Net profit: ${fmtB(d.np)}${d.y==='9M 2026'&&!ann?'<br>9 months only':''}`:`<b>${d.y}</b><br>${fmtB(d.tot)}`));el.addEventListener('pointerleave',T1.hide)});
+ ssvg.querySelectorAll('[data-e]').forEach(el=>{const e=EV[+el.dataset.e];const h=`<b>${esc(e.d)}</b><br>${esc(e.bank)}<br>${esc(e.who)}`;el.addEventListener('pointermove',ev=>T1.show(ev,h));el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();T1.show({clientX:r.left,clientY:r.top+40},h)});el.addEventListener('pointerleave',T1.hide);el.addEventListener('blur',T1.hide)});
+}
+function setSec(k){sm=k;['nn','nr','nos'].forEach(x=>$('m-'+x).setAttribute('aria-pressed',x===k));$('ann').disabled=k!=='nn';drawSec()}
+['nn','nr','nos'].forEach(k=>$('m-'+k).addEventListener('click',()=>setSec(k)));
+$('ann').addEventListener('change',e=>{ann=e.target.checked;drawSec();drawBank()});
+const ro1=new ResizeObserver(drawSec);ro1.observe(ssvg);
+
+/* bank chart */
+const order=['Capital Bank','ESB','Mbank','Bakai','Eldik (ex-RSK)','KICB','KSB','Dos-Credobank','Bai-Tushum','Optima','Demir','O!Bank','Kompanion','FINCA','KKB'];
+const banks=order.map(n=>D.banks.find(b=>b.name===n)).filter(Boolean);
+let cur='Capital Bank',bm='fx';
+$('bank-btns').innerHTML=banks.map(b=>`<button class="chip" id="bk-${b.name.replace(/[^A-Za-z]/g,'')}" aria-pressed="${b.name===cur}" data-b="${esc(b.name)}">${esc(b.name)}</button>`).join('');
+$('bank-btns').querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>{cur=el.dataset.b;$('bank-btns').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===cur));drawBank()}));
+['fx','share','fee','np'].forEach(k=>$('b-'+k).addEventListener('click',()=>{bm=k;['fx','share','fee','np'].forEach(x=>$('b-'+x).setAttribute('aria-pressed',x===k));drawBank()}));
+const bsvg=$('s-bank'),T2=tipper($('c-bank'),$('tip2'));
+function bval(r,y){if(!r)return null;const f=(y==='9M 2026'&&ann&&bm!=='share')?4/3:1;
+ if(bm==='share'){if(r.fx==null)return null;const c=(r.nii||0)+(r.fee||0)+r.fx;return c>0?r.fx/c:null}
+ const x=r[bm];return x==null?null:x*f}
+function drawBank(){
+ const b=banks.find(x=>x.name===cur),W=bsvg.clientWidth||600,H=340,m={l:52,r:10,t:50,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const v=BY.map(y=>({y,v:bval(b.d[y],y)}));const vals=v.map(d=>d.v).filter(x=>x!=null);
+ const u=bm==='share'?'%':'';let mx=bm==='share'?Math.max(1,...vals):nice(Math.max(1,...vals)*1.1),mn=Math.min(0,...vals);if(mn<0)mn=-nice(-mn*1.1);
+ const n=v.length,bw=iw/n,X=i=>m.l+bw*i+bw/2,Y=x=>m.t+ih-ih*(x-mn)/(mx-mn);
+ let g='';
+ for(let k=0;k<=4;k++){const t=mn+(mx-mn)*k/4;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(t)+4}" text-anchor="end">${u?Math.round(t*100)+'%':fmt(t)}</text>`}
+ EV.filter(e=>e.b===cur).forEach((e,j)=>{const i=e.t<2026?e.t-2021:5+(e.t-2026)/.75,x=X(Math.min(i,5)),ty=m.t-30+j*16,rt=x>W-150;g+=`<line x1="${x}" x2="${x}" y1="${ty+4}" y2="${m.t+ih}" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/><text class="ev" x="${rt?x-6:x+6}" y="${ty}" text-anchor="${rt?'end':'start'}">${esc(e.short)}</text>`});
+ v.forEach((d,i)=>{const x=X(i)-bw*.3,w=bw*.6;
+  if(d.v==null){g+=`<text x="${X(i)}" y="${Y(0)-6}" text-anchor="middle">n/a</text>`}
+  else{const y0=Y(Math.max(0,d.v)),y1=Y(Math.min(0,d.v));g+=`<rect x="${x}" y="${y0}" width="${w}" height="${Math.max(1,y1-y0)}" fill="${d.v<0?'var(--red)':'var(--co)'}" ${d.y==='9M 2026'&&!ann&&bm!=='share'?'fill-opacity=".65"':''} data-i="${i}"/><text class="val" x="${X(i)}" y="${d.v>=0?y0-6:y1+15}" text-anchor="middle">${fmt(d.v,u)}</text>`}
+  g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${bw<58&&d.y==='9M 2026'?'9M 26':d.y}</text>`});
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/>`;
+ bsvg.setAttribute('viewBox',`0 0 ${W} ${H}`);bsvg.innerHTML=g;
+ bsvg.querySelectorAll('[data-i]').forEach(el=>{const d=v[+el.dataset.i],r=b.d[d.y];el.addEventListener('pointermove',e=>T2.show(e,`<b>${esc(b.name)} · ${d.y}</b><br>FX income: ${fmt(r.fx)}<br>Net interest: ${fmt(r.nii)}<br>Net fees: ${fmt(r.fee)}<br>Net profit: ${fmt(r.np)}`));el.addEventListener('pointerleave',T2.hide)});
+ const d=b.d,f=(y,k)=>d[y]?d[y][k]:null;
+ const pk=Math.max(...BY.map(y=>{const r=d[y];if(!r||r.fx==null)return 0;const c=(r.nii||0)+(r.fee||0)+r.fx;return c>0?r.fx/c:0}));
+ const risk=RISK.find(r=>r.k===b.name);
+ const st=b.status;
+ const sev=EV.filter(e=>e.b===cur).map(e=>`${esc(e.d)}: ${esc(e.who)}`).join('<br>');
+ $('bank-panel').innerHTML=`<h3>${esc(b.name)} <span class="tag t-${st}">${LV[st]}</span></h3>
+ <div class="kv"><span>Total assets (latest)</span><b>${fmt(f('9M 2026','ta')??(b.h1?b.h1.ta:null)??f('2025','ta'))}</b>
+ <span>FX income 2021 → 2022</span><b>${fmt(f('2021','fx'))} → ${fmt(f('2022','fx'))}</b>
+ <span>FX income 2025</span><b>${fmt(f('2025','fx'))}</b>
+ <span>FX income 9M 2026</span><b>${fmt(f('9M 2026','fx'))}</b>
+ <span>Peak FX share of core income</span><b>${pk?Math.round(pk*100)+'%':'n/a'}</b>
+ <span>Net profit 2025</span><b>${fmt(f('2025','np'))}</b></div>
+ ${sev?`<p class="small" style="margin-top:12px"><b style="color:var(--red)">Sanctioned</b><br>${sev}</p>`:''}
+ ${b.h1?`<p class="small" style="margin-top:12px"><b>H1 2026 (no 9M report yet):</b> FX income ${fmt(b.h1.fx)} vs ${fmt(b.h1.fxprev)} in H1 2025; net profit ${fmt(b.h1.np)}; assets ${fmt(b.h1.ta)}.</p>`:''}
+ ${risk?`<ul class="small" style="padding-left:18px;margin-top:10px">${risk.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}`;
+}
+const ro2=new ResizeObserver(drawBank);ro2.observe(bsvg);
+
+/* windfall bars */
+const wf=D.banks.filter(b=>b.d['2021']&&b.d['2021'].fx!=null&&b.d['2021'].fx>0).map(b=>{const base=b.d['2021'].fx;let ex=0,np=0;['2022','2023','2024','2025'].forEach(y=>{const r=b.d[y];if(r){if(r.fx!=null)ex+=r.fx-base;if(r.np!=null)np+=r.np}});return{n:b.name,ex,np,st:b.status}}).sort((a,b)=>b.ex-a.ex);
+const wmx=Math.max(...wf.map(w=>Math.max(w.ex,w.np)));
+$('wind').innerHTML=wf.map(w=>`<div class="br"><span>${esc(w.n)}${w.st==='sanctioned'?' <span class="tag t-sanctioned">S</span>':''}</span><div class="tr"><div class="a" style="width:${(w.ex/wmx*100).toFixed(1)}%"></div><div class="b" style="width:${(w.np/wmx*100).toFixed(1)}%"></div></div><em>${(w.ex/w.np).toFixed(1)}× profit</em></div>`).join('')+`<p class="small">Bars in m som. Capital Bank: ${fmt(wf.find(w=>w.n==='Capital Bank')?.ex)} extra FX vs ${fmt(wf.find(w=>w.n==='Capital Bank')?.np)} profit. "S" = sanctioned.</p>`;
+
+/* before / after */
+const g=(n,y,k)=>D.banks.find(b=>b.name===n).d[y][k];
+const BA=[
+ {h:'ESB: FX income collapsed after the EU ban',bars:[['2024',g('ESB','2024','fx')],['2025',g('ESB','2025','fx')],['9M 2026',g('ESB','9M 2026','fx'),1]],v:'Stopped. EU transaction ban from Nov 2025; FX income fell from 1.36 bn som to 114 m.',u:'m som'},
+ {h:'Capital Bank: fee income kept climbing',bars:[['2024',g('Capital Bank','2024','fee')],['2025',g('Capital Bank','2025','fee')],['9M 2026',g('Capital Bank','9M 2026','fee'),1]],v:'Not stopped (yet). UK listing Aug 2025, EU ban only from 14 May 2026, so 9M 2026 includes just 4½ months under it.',u:'m som'},
+ {h:'Sector: net non-interest result',bars:[['2024',(D.sector['2024'].nonii-D.sector['2024'].nonix)*1000],['2025',(D.sector['2025'].nonii-D.sector['2025'].nonix)*1000],['9M 2026',(D.sector['9M 2026'].nonii-D.sector['9M 2026'].nonix)*1000,1]],v:'Not stopped. Nine months of 2026 (42.3 bn som) already equal all of 2025 (42.7 bn).',u:'bn som'},
+ {h:'Sector: nostro balances abroad',bars:[['2024',D.sector['2024'].nos*1000],['2025',D.sector['2025'].nos*1000],['Sep 2026',D.sector['9M 2026'].nos*1000,1]],v:'First dent. Balances with foreign correspondent banks fell 12% in 2026 (99 → 87 bn som), a sign foreign banks are pulling back.',u:'bn som'}
+];
+$('ba').innerHTML=BA.map(c=>{const mx=Math.max(...c.bars.map(b=>b[1]));return`<div class="card"><h3>${esc(c.h)}</h3><div class="mini">${c.bars.map(b=>`<div><strong>${fmt(b[1])}</strong><span class="bar${b[2]?' after':''}" style="height:${Math.max(2,b[1]/mx*100)}%"></span>${esc(b[0])}</div>`).join('')}</div><p class="verdict">${esc(c.v)}</p></div>`}).join('');
+$('evt').innerHTML=EV.map(e=>`<tr><td>${esc(e.d)}</td><td>${esc(e.bank)}</td><td>${esc(e.who)}</td><td>${esc(e.why)}</td></tr>`).join('');
+
+/* risk cards */
+let rf='all';
+const levels=['all','high','elevated','moderate','low','none'];
+$('rf').innerHTML=levels.map(l=>`<button class="chip" id="rf-${l}" aria-pressed="${l===rf}" data-l="${l}">${l==='all'?'All':LV[l]}</button>`).join('');
+function drawRisk(){$('rk').innerHTML=RISK.filter(r=>rf==='all'||r.l===rf).map(r=>`<div class="card"><h3>${esc(r.n)} <span class="tag t-${r.l}">${LV[r.l]}</span></h3><ul>${r.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}
+$('rf').querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>{rf=el.dataset.l;$('rf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===rf));drawRisk()}));
+drawRisk();drawSec();drawBank();
+}
+</script>
+</body>
+</html>
