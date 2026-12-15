@@ -51,3 +51,10 @@ the PDF and copies the YAML and PDF here. Then commit and push this repo.
 ## One-time GitHub setup
 
 Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+## License
+
+- Code (`build.py`, `build.sh`, `site/templates/`, `site/static/style.css`, `tools/`, `.github/`): [MIT](LICENSE).
+- Writing and illustrations (posts, about page, header images): [CC BY 4.0](LICENSE-CONTENT.md).
+  Reuse them with credit and a link back to the post.
+- The photo and the CV are not licensed for reuse.
