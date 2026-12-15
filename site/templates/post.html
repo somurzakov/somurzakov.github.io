@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% block description %}{{ post.summary or site.description }}{% endblock %}
 {% block og_type %}article{% endblock %}
+{% block og_image %}{% if post.image %}<meta property="og:image" content="{{ site.url }}{{ post.image }}">
+  <meta name="twitter:card" content="summary_large_image">
+{% endif %}{% endblock %}
 {% block content %}
 <article class="post">
   <header class="page-head">
@@ -10,6 +13,7 @@
       {% if post.tags %} · {% for t, u in post.tag_links %}<a class="tag" href="{{ u }}">{{ t }}</a>{% endfor %}{% endif %}
     </p>
   </header>
+  {% if post.image %}<figure class="post-hero"><img src="{{ post.image }}" alt="{{ post.image_alt }}" width="2400" height="1000"></figure>{% endif %}
   <div class="prose">
     {{ post.body_html | safe }}
   </div>

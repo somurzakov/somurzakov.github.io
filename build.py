@@ -58,6 +58,8 @@ class Post:
     reading_minutes: int = 1
     standalone: bool = False  # .html post: published as its own full page
     raw_html: bool = False  # body is HTML (standalone page, or a fragment shown in the post template)
+    image: str = ""  # optional wide header image under the title, also used as og:image
+    image_alt: str = ""
 
     @property
     def tag_links(self) -> list[tuple[str, str]]:
@@ -113,6 +115,8 @@ def load_post(path: Path, allow_draft: bool = False) -> Post | None:
         reading_minutes=max(1, math.ceil(words / 230)),
         standalone=standalone,
         raw_html=raw_html,
+        image=meta.get("image", ""),
+        image_alt=meta.get("image_alt", ""),
     )
 
 

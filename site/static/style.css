@@ -112,6 +112,11 @@ main.wrap { padding-top: 2.75rem; padding-bottom: 4rem; }
 .prose h2 { font-family: var(--sans); font-size: 1.45rem; margin: 2.25rem 0 .75rem; }
 .prose h3 { font-family: var(--sans); font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
 .prose img { max-width: 100%; height: auto; border-radius: 6px; }
+/* Blog posts: text, tables and the header image share one column width. */
+.post { max-width: 48rem; }
+.post .prose > * { max-width: none; }
+.post-hero { margin: 0 0 2rem; }
+.post-hero img { display: block; width: 100%; height: auto; aspect-ratio: 12 / 5; object-fit: cover; border-radius: 10px; }
 .prose blockquote { margin: 1.5rem 0; padding: .25rem 1.25rem; border-left: 3px solid var(--accent); color: var(--muted); }
 .prose table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: .95rem; }
 .prose th, .prose td { border-bottom: 1px solid var(--line); padding: .45rem .6rem; text-align: left; }
