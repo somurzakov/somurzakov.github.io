@@ -23,7 +23,9 @@ en:
   read_cv: Read my CV
   about_back: ← About
   download_pdf: Download PDF
+  selected_work: Selected work
   writing: Writing
+  outside_work: Outside work
   all_posts_more: All posts →
   all_posts_back: ← All posts
   all_posts: All posts
@@ -69,7 +71,9 @@ ru:
   read_cv: Читать резюме
   about_back: ← Обо мне
   download_pdf: Скачать PDF (на английском)
+  selected_work: Избранные работы
   writing: Статьи
+  outside_work: Вне работы
   all_posts_more: Все статьи →
   all_posts_back: ← Все статьи
   all_posts: Все статьи

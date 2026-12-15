@@ -18,7 +18,7 @@ cv:
 
   sections:
     summary:
-      - Security engineer who builds identity, access and detection systems from design to production. Leads the Platform Security team at **Zoox** and designed its first platform-level authorization (OPA, 37 services), built zero-trust access at **Roblox**, and led ML-driven IoT threat research at **Palo Alto Networks** (**3 granted US patents**).
+      - Security engineer who builds identity, access and detection systems from design to production. Leads the Platform Security team at **Zoox** and designed its first platform-level authorization (OPA, a double-digit number of services), built zero-trust access at **Roblox**, and led ML-driven IoT threat research at **Palo Alto Networks** (**3 granted US patents**).
 
     experience:
       - company: Zoox
@@ -28,7 +28,7 @@ cv:
         end_date: present
         highlights:
           - Lead the **Platform Security** team (**6 engineers**), responsible for product security at the platform level, including the P0 product authN/authZ service. Authored the designs for the authorization engine, Traefik middleware and Entra ID federation, and drove their technical decisions.
-          - 'Designed and implemented Zoox''s first **platform-level authorization**: a distributed microservice **authorization engine on Open Policy Agent (OPA)**, adopted by **37 services**, with integrations for C++, Kotlin, Python, Node.js and Go codebases.'
+          - 'Designed and implemented Zoox''s first **platform-level authorization**: a distributed microservice **authorization engine on Open Policy Agent (OPA)**, adopted by a **double-digit number of services**, with integrations for C++, Kotlin, Python, Node.js and Go codebases.'
           - Designed a Kubernetes-native **Traefik authorization middleware**, adopted by **10 services** and built into the new-service bootstrap, giving every new service **zero-code** authN/authZ on day 0.
           - Migrated the P0 product authentication service (**~500 RPS**) onto the company's **cellular architecture** (**4 multi-region cells**, multi-cluster, active-active, with custom traffic-distribution policies), and moved it to **continuous deployment** (Kargo by Akuity, then Harness) with **zero downtime**.
           - Built a **package cooldown plugin for JFrog Artifactory** that blocks newly published packages until a waiting period passes, cutting exposure to malicious and compromised releases. Avoided **~$500K** in licensing for JFrog Curation, the commercial equivalent.

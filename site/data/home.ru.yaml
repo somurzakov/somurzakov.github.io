@@ -1,0 +1,32 @@
+# Russian translation of home.yaml. Change both together.
+
+work:
+  - title: Авторизация на уровне платформы в Zoox
+    text: >-
+      Спроектировал первую в компании авторизацию на уровне платформы: распределённый движок на Open Policy Agent,
+      которым пользуется двузначное число сервисов.
+  - title: Доступ по модели zero trust в Roblox
+    text: >-
+      Руководил развёртыванием HashiCorp Boundary во всей глобальной продакшен-инфраструктуре и построил для него
+      собственный сервис авторизации на основе атрибутов. По приглашению HashiCorp рассказал об этой работе на
+      [HashiCorp Strategy Day](https://www.linkedin.com/posts/somurzakov_what-a-great-day-at-hashicorp-bay-area-strategy-activity-7086950981384486913-Iso7/).
+  - title: Поиск ролей с помощью матричной факторизации
+    text: >-
+      Как находить роли в запутанных данных о доступе методом, на котором строились решения Netflix Prize.
+      Доклад на митапе OWASP Bay Area:
+      [слайды](https://docs.google.com/presentation/d/1-ycXYQZCkUKhxCE5jdcms9oRUY0CNpWr/edit?usp=sharing) и
+      [текстовая версия](/ru/blog/role-mining-with-matrix-factorization/).
+  - title: Три патента США
+    text: >-
+      [Обнаружение программ-вымогателей](https://patents.google.com/patent/US12445484B2/en) в трафике файлового обмена,
+      [состав программного обеспечения (SBOM)](https://patents.google.com/patent/US12470588B2/en) по анализу пакетов и
+      [обнаружение устройств](https://patents.google.com/patent/US12652224B2/en) за трансляцией сетевых адресов.
+      Все получены за работу в Palo Alto Networks.
+  - title: Исследование цепочки поставок IP-камер
+    text: >-
+      [Статья Unit 42](https://unit42.paloaltonetworks.com/iot-supply-chain-cve-2021-28372/) о CVE-2021-28372,
+      уязвимости в стороннем компоненте, которая открывает доступ к IP-камерам и системам видеонаблюдения.
+
+outside: >-
+  Катаюсь на лыжах в Тахо (и учу кататься жену и троих детей), хожу с детьми по музеям и интересным местам
+  и выбираюсь в походы по району Залива.

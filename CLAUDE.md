@@ -83,11 +83,12 @@ How to make one:
 
 ## Russian translation
 
-English is the main language and is written first. Every post, `about.md` and `data/cv.yaml` also has a Russian
+English is the main language and is written first. Every post, `about.md`, `data/cv.yaml` and `data/home.yaml` also has a Russian
 version next to it, with the language code before the extension:
 
 - `site/posts/2026-12-20-my-post.md` → `2026-12-20-my-post.ru.md`
 - `site/about.md` → `about.ru.md`
+- `site/data/home.yaml` → `home.ru.yaml`
 - `site/data/cv.yaml` → `cv.ru.yaml` (only the `cv:` part; keep the English section keys)
 
 Interface text (menus, dates, category names, CV section titles) is in `site/i18n.yaml`. A new post category needs

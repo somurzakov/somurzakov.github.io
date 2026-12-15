@@ -1,0 +1,32 @@
+# Home page content below the bio. Markdown works in every text.
+# The Russian version is home.ru.yaml: change both together.
+
+work:
+  - title: Platform authorization at Zoox
+    text: >-
+      Designed the company's first platform-level authorization, a distributed engine on Open Policy Agent
+      used by a double-digit number of services.
+  - title: Zero-trust access at Roblox
+    text: >-
+      Led the rollout of HashiCorp Boundary across global production and built a custom attribute-based
+      authorization service for it. Invited to present the work at
+      [HashiCorp Strategy Day](https://www.linkedin.com/posts/somurzakov_what-a-great-day-at-hashicorp-bay-area-strategy-activity-7086950981384486913-Iso7/).
+  - title: Role mining with matrix factorization
+    text: >-
+      Finding roles in messy access data with the technique behind the Netflix Prize solutions. OWASP Bay Area talk:
+      [slides](https://docs.google.com/presentation/d/1-ycXYQZCkUKhxCE5jdcms9oRUY0CNpWr/edit?usp=sharing) and
+      [written version](/blog/role-mining-with-matrix-factorization/).
+  - title: Three US patents
+    text: >-
+      [Ransomware detection](https://patents.google.com/patent/US12445484B2/en) in file-sharing traffic,
+      [software bills of materials](https://patents.google.com/patent/US12470588B2/en) from packet inspection, and
+      [device discovery](https://patents.google.com/patent/US12652224B2/en) behind network address translation.
+      All from my time at Palo Alto Networks.
+  - title: IP-camera supply-chain research
+    text: >-
+      [Unit 42 article](https://unit42.paloaltonetworks.com/iot-supply-chain-cve-2021-28372/) on CVE-2021-28372,
+      a flaw in a third-party component that exposes IP cameras and surveillance systems.
+
+outside: >-
+  I ski in Tahoe (and teach my wife and three kids to ski), explore museums and interesting places with the kids,
+  and hike around the Bay Area.

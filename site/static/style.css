@@ -129,8 +129,9 @@ main.wrap { padding-top: 2.75rem; padding-bottom: 4rem; }
 @media (max-width: 600px) {
   .intro-head { gap: 1rem; }
   .avatar { width: 84px; height: 84px; }
+  .intro .actions { column-gap: .7rem; }
 }
-.actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+.actions { display: flex; align-items: center; gap: .75rem 1.25rem; flex-wrap: wrap; margin-top: 1.75rem; }
 .button {
   display: inline-block; padding: .55rem 1rem; border-radius: 8px;
   background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; font-size: .95rem;
@@ -142,9 +143,21 @@ main.wrap { padding-top: 2.75rem; padding-bottom: 4rem; }
   font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
   border-bottom: 1px solid var(--line); padding-bottom: .4rem; margin: 2.5rem 0 1rem;
 }
-.post-list { list-style: none; padding: 0; margin: 0 0 1rem; }
-.post-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; }
-.post-list time { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.work-list { list-style: none; padding: 0; margin: 0; }
+.work-list li { display: grid; grid-template-columns: 15rem 1fr; gap: .25rem 1.75rem; padding: .7rem 0; }
+.work-list h3 { font-size: 1rem; line-height: 1.65; margin: 0; }
+.work-list p { margin: 0; max-width: var(--text-measure); }
+.home-posts h3 { font-size: 1.15rem; margin: .2rem 0 .35rem; }
+.home-posts h3 a { color: var(--accent); text-decoration: none; }
+.home-posts h3 a:hover { text-decoration: underline; }
+.home-posts li:first-child { padding-top: .5rem; }
+.home-posts .featured { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem; align-items: start; }
+.home-posts .thumb img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.outside { max-width: var(--text-measure); }
+@media (max-width: 700px) {
+  .work-list li, .home-posts .featured { grid-template-columns: 1fr; }
+  .home-posts .featured { gap: .75rem; }
+}
 
 /* Page heads */
 .page-head { margin-bottom: 2rem; }
@@ -225,7 +238,6 @@ pre code { background: none; padding: 0; font-size: inherit; }
   .cv-entry .meta { text-align: left; width: 100%; }
   .skills { grid-template-columns: 1fr; }
   .skills dd { margin-bottom: .5rem; }
-  .post-list li { flex-direction: column; gap: 0; }
 }
 @media print {
   .site-header, .site-footer, .button { display: none; }

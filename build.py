@@ -7,8 +7,8 @@ Usage:
   python build.py --serve    build, then serve on http://localhost:8000 (implies --drafts)
 
 Languages: the first code in config.yaml `languages` is the main language, served at the root.
-Every other language is served under /<code>/. A translation of `about.md`, `data/cv.yaml` or a
-post sits next to the original with the language code before the extension:
+Every other language is served under /<code>/. A translation of `about.md`, `data/cv.yaml`,
+`data/home.yaml` or a post sits next to the original with the language code before the extension:
 `about.ru.md`, `data/cv.ru.yaml`, `posts/2026-12-14-my-post.ru.md`. Interface text is in
 `site/i18n.yaml`.
 """
@@ -295,6 +295,15 @@ def load_cv(lang: str = "en") -> dict:
     return {"name": data.get("name", ""), "headline": data.get("headline", ""), "sections": sections}
 
 
+def load_home(lang: str) -> dict:
+    """Selected work and the personal line on the home page (data/home.yaml)."""
+    data = yaml.safe_load(localized(SRC / "data" / "home.yaml", lang).read_text(encoding="utf-8"))
+    return {
+        "work": [{"title": md_inline(w["title"]), "html": md_inline(w["text"])} for w in data.get("work") or []],
+        "outside": md_inline(data.get("outside", "")),
+    }
+
+
 # --------------------------------------------------------------------------- feed
 
 def atom_feed(config: dict, posts: list[Post], lang: str) -> str:
@@ -403,7 +412,8 @@ def build(include_drafts: bool = False) -> None:
         cv = load_cv(lang)
         about_html = md(localized(SRC / "about.md", lang).read_text(encoding="utf-8"))
         lp = posts[lang]
-        render("home.html", lang, "/", page="home", about_html=about_html, posts=lp[:5], cv=cv)
+        render("home.html", lang, "/", page="home", about_html=about_html, posts=lp[:4], cv=cv,
+               home=load_home(lang))
         render("cv.html", lang, "/cv/", page="cv", cv=cv, title=t["cv_title"])
         render("blog.html", lang, "/blog/", page="blog", posts=lp, title=t["blog_title"])
         for post in lp:
