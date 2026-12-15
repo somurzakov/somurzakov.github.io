@@ -5,6 +5,12 @@ Usage:
   python build.py            build the site
   python build.py --drafts   also build posts in site/drafts/
   python build.py --serve    build, then serve on http://localhost:8000 (implies --drafts)
+
+Languages: the first code in config.yaml `languages` is the main language, served at the root.
+Every other language is served under /<code>/. A translation of `about.md`, `data/cv.yaml` or a
+post sits next to the original with the language code before the extension:
+`about.ru.md`, `data/cv.ru.yaml`, `posts/2026-12-14-my-post.ru.md`. Interface text is in
+`site/i18n.yaml`.
 """
 
 from __future__ import annotations
@@ -31,7 +37,9 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "site"
 OUT = ROOT / "_site"
 
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"]
+# Filled in by build(): language codes (main one first) and interface text per language.
+LANGS: list[str] = ["en"]
+I18N: dict[str, dict] = {}
 MD_EXTENSIONS = ["fenced_code", "codehilite", "tables", "footnotes", "attr_list", "toc", "smarty"]
 MD_CONFIG = {"codehilite": {"css_class": "highlight", "guess_lang": False}}
 
@@ -44,6 +52,37 @@ def md_inline(text: str) -> str:
     """Markdown for a single line: no wrapping <p>."""
     html = markdown.markdown(str(text or ""), extensions=["smarty"])
     return re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S)
+
+
+# --------------------------------------------------------------------------- languages
+
+def prefix(lang: str) -> str:
+    """URL prefix for a language: "" for the main one, "/ru" for Russian."""
+    return "" if lang == LANGS[0] else f"/{lang}"
+
+
+def long_date(d: dt.date, lang: str) -> str:
+    t = I18N[lang]
+    return t["date_long"].format(d=d.day, mon=t["months_long"][d.month - 1], y=d.year)
+
+
+def split_lang(path: Path) -> tuple[str, str]:
+    """'2026-12-14-post.ru' -> ('2026-12-14-post', 'ru'); no code -> main language."""
+    stem, _, code = path.stem.rpartition(".")
+    if stem and code in LANGS[1:]:
+        return stem, code
+    return path.stem, LANGS[0]
+
+
+def localized(path: Path, lang: str) -> Path:
+    """about.md -> about.ru.md. Falls back to the main-language file (with a warning)."""
+    if lang == LANGS[0]:
+        return path
+    p = path.with_name(f"{path.stem}.{lang}{path.suffix}")
+    if p.exists():
+        return p
+    print(f"warning: no {lang} translation of {path.relative_to(SRC)}; using {LANGS[0]}")
+    return path
 
 
 # --------------------------------------------------------------------------- posts
@@ -61,18 +100,20 @@ class Post:
     raw_html: bool = False  # body is HTML (standalone page, or a fragment shown in the post template)
     image: str = ""  # optional wide header image under the title, also used as og:image
     image_alt: str = ""
+    lang: str = "en"
 
     @property
     def tag_links(self) -> list[tuple[str, str]]:
-        return [(t, f"/blog/category/{slugify(t)}/") for t in self.tags]
+        names = I18N[self.lang].get("tags") or {}
+        return [(names.get(t, t), f"{prefix(self.lang)}/blog/category/{slugify(t)}/") for t in self.tags]
 
     @property
     def url(self) -> str:
-        return f"/blog/{self.slug}/"
+        return f"{prefix(self.lang)}/blog/{self.slug}/"
 
     @property
     def date_human(self) -> str:
-        return f"{MONTHS[self.date.month - 1]} {self.date.day}, {self.date.year}"
+        return long_date(self.date, self.lang)
 
 
 FRONT_MATTER = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.S)
@@ -82,23 +123,35 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
 
 
-def load_post(path: Path, allow_draft: bool = False) -> Post | None:
+def read_post(path: Path) -> tuple[dict, str]:
     text = path.read_text(encoding="utf-8")
     m = FRONT_MATTER.match(text)
     if not m:
         raise SystemExit(f"{path}: missing front matter (--- title/date --- block at the top)")
-    meta, body = yaml.safe_load(m.group(1)) or {}, m.group(2)
+    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+
+
+# Front matter a translation takes from the original when it doesn't set it itself.
+INHERITED = ("date", "slug", "layout", "categories", "tags", "image", "image_alt", "draft")
+
+
+def load_post(path: Path, allow_draft: bool = False, meta: dict | None = None, body: str | None = None,
+              lang: str | None = None) -> Post | None:
+    if meta is None:
+        meta, body = read_post(path)
+    stem, file_lang = split_lang(path)
+    lang = lang or file_lang
     if meta.get("draft") and not allow_draft:
         return None
     date = meta.get("date")
-    name_date = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)$", path.stem)
+    name_date = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)$", stem)
     if date is None and name_date:
         date = name_date.group(1)
     if isinstance(date, str):
         date = dt.date.fromisoformat(date)
     if not isinstance(date, dt.date) or "title" not in meta:
         raise SystemExit(f"{path}: front matter needs 'title' and 'date' (YYYY-MM-DD)")
-    slug = meta.get("slug") or (name_date.group(2) if name_date else path.stem)
+    slug = meta.get("slug") or (name_date.group(2) if name_date else stem)
     raw_html = path.suffix == ".html"
     # .html posts are full pages unless the front matter says `layout: post`,
     # in which case the body is an HTML fragment rendered inside post.html.
@@ -118,53 +171,86 @@ def load_post(path: Path, allow_draft: bool = False) -> Post | None:
         raw_html=raw_html,
         image=meta.get("image", ""),
         image_alt=meta.get("image_alt", ""),
+        lang=lang,
     )
 
 
-def load_posts(include_drafts: bool) -> list[Post]:
+def load_posts(include_drafts: bool) -> dict[str, list[Post]]:
+    """Posts per language. A translation inherits date, slug, categories and image from its original."""
     def found(folder: str) -> list[Path]:
         return sorted(f for f in (SRC / folder).glob("*") if f.suffix in (".md", ".html"))
 
     files = [(f, False) for f in found("posts")]
     if include_drafts:
         files += [(f, True) for f in found("drafts")]
-    posts = [p for p in (load_post(f, d) for f, d in files) if p]
-    slugs = [p.slug for p in posts]
-    dupes = {s for s in slugs if slugs.count(s) > 1}
-    if dupes:
-        raise SystemExit(f"Duplicate post slugs: {', '.join(sorted(dupes))}")
-    return sorted(posts, key=lambda p: p.date, reverse=True)
+    originals = {}  # (folder, stem, suffix) -> front matter of the main-language file
+    for f, _ in files:
+        stem, lang = split_lang(f)
+        if lang == LANGS[0]:
+            originals[(f.parent, stem, f.suffix)] = read_post(f)[0]
+    posts: dict[str, list[Post]] = {lang: [] for lang in LANGS}
+    for f, allow in files:
+        stem, lang = split_lang(f)
+        meta, body = read_post(f)
+        if lang != LANGS[0]:
+            base = originals.get((f.parent, stem, f.suffix))
+            if base is None:
+                raise SystemExit(f"{f}: translation without an original ({stem}{f.suffix})")
+            meta = {**{k: base[k] for k in INHERITED if k in base}, **meta}
+            if "date" not in meta and (d := re.match(r"(\d{4}-\d{2}-\d{2})-", stem)):
+                meta["date"] = d.group(1)
+        post = load_post(f, allow, meta, body, lang)
+        if post:
+            posts[lang].append(post)
+    for lang, items in posts.items():
+        slugs = [p.slug for p in items]
+        dupes = {s for s in slugs if slugs.count(s) > 1}
+        if dupes:
+            raise SystemExit(f"Duplicate {lang} post slugs: {', '.join(sorted(dupes))}")
+        items.sort(key=lambda p: p.date, reverse=True)
+    main = {p.slug for p in posts[LANGS[0]]}
+    for lang in LANGS[1:]:
+        missing = sorted(main - {p.slug for p in posts[lang]})
+        if missing:
+            print(f"warning: no {lang} translation of: {', '.join(missing)}")
+    return posts
 
 
 # --------------------------------------------------------------------------- CV
 
-def fmt_date(value) -> str:
+def fmt_date(value, lang: str = "en") -> str:
     if value is None or value == "":
         return ""
+    months = I18N[lang]["months_short"]
     if isinstance(value, dt.date):
-        return f"{MONTHS[value.month - 1]} {value.year}"
+        return f"{months[value.month - 1]} {value.year}"
     s = str(value).strip()
     if s.lower() == "present":
-        return "Present"
+        return I18N[lang]["present"]
     if re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", s):
         y, mth = s.split("-")[:2]
-        return f"{MONTHS[int(mth) - 1]} {y}"
+        return f"{months[int(mth) - 1]} {y}"
     return s
 
 
-def date_range(entry: dict) -> str:
+def date_range(entry: dict, lang: str = "en") -> str:
     if entry.get("date"):
-        return fmt_date(entry["date"])
-    start, end = fmt_date(entry.get("start_date")), fmt_date(entry.get("end_date"))
+        return fmt_date(entry["date"], lang)
+    start, end = fmt_date(entry.get("start_date"), lang), fmt_date(entry.get("end_date"), lang)
     return f"{start} – {end}" if start and end else start or end
 
 
-def section_title(key: str) -> str:
+def section_title(key: str, lang: str = "en") -> str:
+    named = (I18N[lang].get("cv_sections") or {}).get(key)
+    if named:
+        return named
     return key.replace("_", " ").title() if key == key.lower() else key
 
 
-def load_cv() -> dict:
-    data = yaml.safe_load((SRC / "data" / "cv.yaml").read_text(encoding="utf-8"))["cv"]
+def load_cv(lang: str = "en") -> dict:
+    """The CV in one language. A translation (data/cv.ru.yaml) keeps the English section keys."""
+    path = localized(SRC / "data" / "cv.yaml", lang)
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))["cv"]
     sections = []
     for key, entries in (data.get("sections") or {}).items():
         items = []
@@ -177,7 +263,7 @@ def load_cv() -> dict:
                     "title": md_inline(e["company"]),
                     "subtitle": md_inline(e.get("position", "")),
                     "where": e.get("location", ""),
-                    "when": date_range(e),
+                    "when": date_range(e, lang),
                     "bullets": [md_inline(h) for h in e.get("highlights") or []],
                 })
             elif "institution" in e:
@@ -188,7 +274,7 @@ def load_cv() -> dict:
                     "title": md_inline(e["institution"]),
                     "subtitle": md_inline(", ".join(x for x in (degree, area) if x)),
                     "where": e.get("location", ""),
-                    "when": date_range(e),
+                    "when": date_range(e, lang),
                     "bullets": [md_inline(h) for h in e.get("highlights") or []],
                 })
             elif "label" in e:
@@ -198,19 +284,21 @@ def load_cv() -> dict:
                     "kind": "entry",
                     "title": md_inline(e["name"]),
                     "where": md_inline(e.get("location", "")),
-                    "when": date_range(e),
+                    "when": date_range(e, lang),
                     "html": md_inline(e.get("summary", "")),
                 })
             elif "number" in e or "bullet" in e:
                 items.append({"kind": "text", "html": md_inline(e.get("number") or e.get("bullet"))})
-        sections.append({"title": section_title(key), "id": re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-"), "items": items})
+        sections.append({"title": section_title(key, lang), "id": re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-"), "items": items})
     return {"name": data.get("name", ""), "headline": data.get("headline", ""), "sections": sections}
 
 
 # --------------------------------------------------------------------------- feed
 
-def atom_feed(config: dict, posts: list[Post]) -> str:
+def atom_feed(config: dict, posts: list[Post], lang: str) -> str:
     base = config["url"].rstrip("/")
+    home = f"{base}{prefix(lang)}/"
+    title = I18N[lang]["feed_title"]
     updated = max((p.date for p in posts), default=dt.date.today())
     def ts(d: dt.date) -> str:
         return dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc).isoformat()
@@ -227,11 +315,11 @@ def atom_feed(config: dict, posts: list[Post]) -> str:
         for p in posts[:20]
     )
     return f"""<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-  <title>{xml_escape(config['title'])}</title>
-  <link href="{base}/"/>
-  <link rel="self" href="{base}/feed.xml"/>
-  <id>{base}/</id>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}">
+  <title>{xml_escape(title)}</title>
+  <link href="{home}"/>
+  <link rel="self" href="{home}feed.xml"/>
+  <id>{home}</id>
   <updated>{ts(updated)}</updated>
   <author><name>{xml_escape(config['author'])}</name></author>{entries}
 </feed>
@@ -242,6 +330,12 @@ def atom_feed(config: dict, posts: list[Post]) -> str:
 
 def build(include_drafts: bool = False) -> None:
     config = yaml.safe_load((SRC / "config.yaml").read_text(encoding="utf-8"))
+    LANGS[:] = config.get("languages") or ["en"]
+    I18N.clear()
+    I18N.update(yaml.safe_load((SRC / "i18n.yaml").read_text(encoding="utf-8")))
+    for lang in LANGS:
+        if lang not in I18N:
+            raise SystemExit(f"site/i18n.yaml has no '{lang}' section")
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(SRC / "templates"),
         autoescape=jinja2.select_autoescape(["html"]),
@@ -251,10 +345,10 @@ def build(include_drafts: bool = False) -> None:
     # Short content hash for the stylesheet URL, so browsers fetch the new CSS
     # whenever it changes instead of reusing a cached copy.
     css_version = hashlib.sha256((SRC / "static" / "style.css").read_bytes()).hexdigest()[:10]
-    env.globals.update(site=config, year=dt.date.today().year, css_version=css_version)
+    env.globals.update(site=config, year=dt.date.today().year, css_version=css_version,
+                       languages=[(lang, I18N[lang]) for lang in LANGS])
 
     posts = load_posts(include_drafts)
-    cv = load_cv()
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -273,61 +367,95 @@ def build(include_drafts: bool = False) -> None:
         css + "\n" + dark + "\n@media (prefers-color-scheme: dark) {\n" + dark_nojs + "\n}\n", encoding="utf-8"
     )
 
-    def render(template: str, dest: str, **ctx) -> None:
-        # Canonical URL for every real page (not the 404), so search engines index one address.
-        if dest != "404.html":
-            ctx.setdefault("canonical", config["url"].rstrip("/") + "/" + dest.removesuffix("index.html"))
-        path = OUT / dest
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(env.get_template(template).render(**ctx), encoding="utf-8")
-
-    about_html = md((SRC / "about.md").read_text(encoding="utf-8"))
-    render("home.html", "index.html", page="home", about_html=about_html, posts=posts[:5], cv=cv)
-    render("cv.html", "cv/index.html", page="cv", cv=cv, title="CV")
-    render("blog.html", "blog/index.html", page="blog", posts=posts, title="Blog")
-    for post in posts:
-        if post.standalone:
-            write_standalone(post)
-        else:
-            render("post.html", f"blog/{post.slug}/index.html", page="blog", post=post, title=post.title)
-    categories: dict[str, list[Post]] = {}
-    for post in posts:
-        for tag in post.tags:
-            categories.setdefault(tag, []).append(post)
-    for tag, tagged in categories.items():
-        render("blog.html", f"blog/category/{slugify(tag)}/index.html", page="blog",
-               posts=tagged, category=tag, title=f"Category: {tag}")
-    render("404.html", "404.html", page="404", title="Not found")
-    (OUT / "feed.xml").write_text(atom_feed(config, posts), encoding="utf-8")
     base = config["url"].rstrip("/")
-    urls = ["/", "/cv/", "/blog/"] + [p.url for p in posts] + [f"/blog/category/{slugify(t)}/" for t in categories]
+    sitemap: list[str] = []
+
+    def render(template: str, lang: str, path: str, alternates: dict[str, str] | None = None, **ctx) -> None:
+        """Render one page. `path` is the language-neutral URL path ("/blog/"); `alternates`
+        maps each language that has this page to its URL (default: every language)."""
+        url = prefix(lang) + path
+        if alternates is None:
+            alternates = {l: prefix(l) + path for l in LANGS}
+        t = I18N[lang]
+        ctx.update(
+            lang=lang, t=t, L=prefix(lang),
+            # Language menu: the same page in each language, or that language's home page.
+            lang_links=[(l, I18N[l], alternates.get(l, prefix(l) + "/")) for l in LANGS],
+            hreflangs=[(l, base + u) for l, u in alternates.items()],
+            x_default=base + alternates[LANGS[0]] if LANGS[0] in alternates else None,
+        )
+        if path != "/404.html":
+            ctx.setdefault("canonical", base + url)
+            sitemap.append(url)
+        dest = OUT / (url.lstrip("/") + ("index.html" if url.endswith("/") else ""))
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(env.get_template(template).render(**ctx), encoding="utf-8")
+
+    by_slug: dict[str, dict[str, Post]] = {}
+    for lang in LANGS:
+        for post in posts[lang]:
+            by_slug.setdefault(post.slug, {})[lang] = post
+
+    for lang in LANGS:
+        t = I18N[lang]
+        cv = load_cv(lang)
+        about_html = md(localized(SRC / "about.md", lang).read_text(encoding="utf-8"))
+        lp = posts[lang]
+        render("home.html", lang, "/", page="home", about_html=about_html, posts=lp[:5], cv=cv)
+        render("cv.html", lang, "/cv/", page="cv", cv=cv, title=t["cv_title"])
+        render("blog.html", lang, "/blog/", page="blog", posts=lp, title=t["blog_title"])
+        for post in lp:
+            alternates = {l: p.url for l, p in by_slug[post.slug].items()}
+            if post.standalone:
+                write_standalone(post, config)
+                sitemap.append(post.url)
+            else:
+                render("post.html", lang, f"/blog/{post.slug}/", alternates, page="blog", post=post, title=post.title)
+        categories: dict[str, list[Post]] = {}
+        for post in lp:
+            for tag in post.tags:
+                categories.setdefault(tag, []).append(post)
+        for tag, tagged in categories.items():
+            name = (t.get("tags") or {}).get(tag, tag)
+            cat_path = f"/blog/category/{slugify(tag)}/"
+            alternates = {l: prefix(l) + cat_path for l in LANGS if any(tag in p.tags for p in posts[l])}
+            render("blog.html", lang, cat_path, alternates, page="blog",
+                   posts=tagged, category=name, title=t["category_title"].format(tag=name))
+        feed = OUT / prefix(lang).lstrip("/") / "feed.xml"
+        feed.parent.mkdir(parents=True, exist_ok=True)
+        feed.write_text(atom_feed(config, lp, lang), encoding="utf-8")
+    # GitHub Pages serves one 404 page for the whole site, in the main language.
+    render("404.html", LANGS[0], "/404.html", page="404", title=I18N[LANGS[0]]["not_found_title"])
+
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls)
+        + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in sitemap)
         + "</urlset>\n",
         encoding="utf-8",
     )
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Built {len(posts)} post(s) into {OUT.relative_to(ROOT)}/")
+    counts = ", ".join(f"{len(posts[l])} {l}" for l in LANGS)
+    print(f"Built posts ({counts}) into {OUT.relative_to(ROOT)}/")
 
 
 BACK_BAR = (
     '<nav style="font:14px/1.4 system-ui,-apple-system,sans-serif;padding:10px max(5vw,16px);'
     'border-bottom:1px solid rgba(128,128,128,.3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">'
-    '<a href="/" style="color:inherit;font-weight:600;text-decoration:none">{site}</a>'
-    '<span><a href="/blog/" style="color:inherit">← All posts</a> · {date}{cats}</span></nav>'
+    '<a href="{home}" style="color:inherit;font-weight:600;text-decoration:none">{site}</a>'
+    '<span><a href="{blog}" style="color:inherit">{back}</a> · {date}{cats}</span></nav>'
 )
 
 
-def write_standalone(post: Post) -> None:
+def write_standalone(post: Post, config: dict) -> None:
     """Publish a full-HTML post as-is, with a slim bar linking back to the site."""
-    config = yaml.safe_load((SRC / "config.yaml").read_text(encoding="utf-8"))
-    cats = "".join(f' · <a href="{u}" style="color:inherit">{t}</a>' for t, u in post.tag_links)
-    bar = BACK_BAR.format(site=config["title"], date=post.date_human, cats=cats)
+    t, L = I18N[post.lang], prefix(post.lang)
+    cats = "".join(f' · <a href="{u}" style="color:inherit">{n}</a>' for n, u in post.tag_links)
+    bar = BACK_BAR.format(home=L + "/", site=t["site_title"], blog=L + "/blog/", back=t["all_posts_back"],
+                          date=post.date_human, cats=cats)
     html, n = re.subn(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + bar, post.body_html, count=1)
     if not n:
         raise SystemExit(f"{post.slug}: standalone post has no <body> tag")
-    dest = OUT / "blog" / post.slug / "index.html"
+    dest = OUT / post.url.lstrip("/") / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html, encoding="utf-8")
 

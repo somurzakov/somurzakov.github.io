@@ -1,0 +1,110 @@
+# Interface text for each language. The first language in config.yaml `languages` is the main one
+# and lives at the site root; the others live under /<code>/ (for example /ru/blog/).
+#
+# Placeholders in braces ({n}, {name}, {tag}, {author}) are filled in by the build.
+# `tags` gives the display name of a post category; its URL stays the English slug.
+
+en:
+  native_name: English
+  short: EN
+  flag: us
+  og_locale: en_US
+  site_title: Sultan Omurzakov
+  site_description: Security engineer. Platform security, identity and authorization, supply chain.
+  nav_about: About
+  nav_cv: CV
+  nav_blog: Blog
+  language: Language
+  color_theme: Color theme
+  theme_light: Light
+  theme_dark: Dark
+  theme_light_aria: Light theme
+  theme_dark_aria: Dark theme
+  photo_alt: Photo of {name}
+  read_cv: Read my CV
+  download_pdf: Download PDF
+  writing: Writing
+  all_posts_more: All posts →
+  all_posts_back: ← All posts
+  all_posts: All posts
+  no_posts_home: First posts coming soon.
+  no_posts: No posts yet. First ones are on the way.
+  blog_title: Blog
+  blog_intro: Notes on security engineering, and occasionally on other things I find interesting.
+  blog_description: Writing by {author} on security engineering.
+  category_title: 'Category: {tag}'
+  category_intro: Posts in this category.
+  min_read: '{n} min read'
+  cv_title: CV
+  cv_description: 'CV of {name}: {headline}'
+  not_found_title: Not found
+  not_found_heading: Page not found
+  not_found_text: That page doesn't exist. Try the <a href="{home}">home page</a> or the <a href="{blog}">blog</a>.
+  feed_title: Sultan Omurzakov
+  present: Present
+  # Post dates: {d} day, {mon} month from months_long, {y} year.
+  date_long: '{mon} {d}, {y}'
+  months_long: [Jan, Feb, Mar, Apr, May, June, July, Aug, Sept, Oct, Nov, Dec]
+  # CV dates: month from months_short, then the year.
+  months_short: [Jan, Feb, Mar, Apr, May, June, July, Aug, Sept, Oct, Nov, Dec]
+  cv_sections: {}
+  tags: {}
+
+ru:
+  native_name: Русский
+  short: RU
+  flag: ru
+  og_locale: ru_RU
+  site_title: Султан Омурзаков
+  site_description: Инженер по безопасности. Безопасность платформ, идентификация и авторизация, цепочка поставок ПО.
+  nav_about: Обо мне
+  nav_cv: Резюме
+  nav_blog: Блог
+  language: Язык
+  color_theme: Цветовая тема
+  theme_light: Светлая
+  theme_dark: Тёмная
+  theme_light_aria: Светлая тема
+  theme_dark_aria: Тёмная тема
+  photo_alt: 'Фото: {name}'
+  read_cv: Читать резюме
+  download_pdf: Скачать PDF (на английском)
+  writing: Статьи
+  all_posts_more: Все статьи →
+  all_posts_back: ← Все статьи
+  all_posts: Все статьи
+  no_posts_home: Первые статьи скоро появятся.
+  no_posts: Статей пока нет. Первые уже в работе.
+  blog_title: Блог
+  blog_intro: Заметки об инженерии безопасности и иногда о других вещах, которые мне интересны.
+  blog_description: 'Блог: {author} об инженерии безопасности.'
+  category_title: 'Категория: {tag}'
+  category_intro: Статьи в этой категории.
+  min_read: '{n} мин чтения'
+  cv_title: Резюме
+  cv_description: 'Резюме: {name}. {headline}'
+  not_found_title: Страница не найдена
+  not_found_heading: Страница не найдена
+  not_found_text: Такой страницы нет. Перейдите на <a href="{home}">главную</a> или в <a href="{blog}">блог</a>.
+  feed_title: Султан Омурзаков
+  present: н. в.
+  date_long: '{d} {mon} {y} г.'
+  months_long: [января, февраля, марта, апреля, мая, июня, июля, августа, сентября, октября, ноября, декабря]
+  months_short: [янв., февр., март, апр., май, июнь, июль, авг., сент., окт., нояб., дек.]
+  cv_sections:
+    summary: Кратко
+    experience: Опыт работы
+    patents: Патенты
+    Talks & Publications: Доклады и публикации
+    skills: Навыки
+    education: Образование
+  tags:
+    kyrgyzstan: Кыргызстан
+    economics: экономика
+    ai: ИИ
+    startups: стартапы
+    security: безопасность
+    iam: IAM
+    authorization: авторизация
+    machine-learning: машинное обучение
+    opa: OPA

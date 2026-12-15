@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block description %}{{ post.summary or site.description }}{% endblock %}
+{% block description %}{{ post.summary or t.site_description }}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block og_image %}{% if post.image %}<meta property="og:image" content="{{ site.url }}{{ post.image }}">
   <meta name="twitter:card" content="summary_large_image">
@@ -9,7 +9,7 @@
   <header class="page-head">
     <h1>{{ post.title }}</h1>
     <p class="muted">
-      <time datetime="{{ post.date.isoformat() }}">{{ post.date_human }}</time> · {{ post.reading_minutes }} min read
+      <time datetime="{{ post.date.isoformat() }}">{{ post.date_human }}</time> · {{ t.min_read.format(n=post.reading_minutes) }}
       {% if post.tags %} · {% for t, u in post.tag_links %}<a class="tag" href="{{ u }}">{{ t }}</a>{% endfor %}{% endif %}
     </p>
   </header>
@@ -18,7 +18,7 @@
     {{ post.body_html | safe }}
   </div>
   <footer class="post-foot">
-    <a href="/blog/">← All posts</a>
+    <a href="{{ L }}/blog/">{{ t.all_posts_back }}</a>
   </footer>
 </article>
 {% endblock %}

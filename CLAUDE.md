@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Personal site of Sultan Omurzakov: bio, CV and blog. `build.py` turns `site/` into static HTML in `_site/`,
-and GitHub Actions deploys it on every push to `main`. See `README.md` for the layout and how to write a post.
+and GitHub Actions deploys it on every push to `main`. The site is in English (main, at the root) and Russian (`/ru/`). See `README.md` for the layout and how to write a post.
 
 ## Commands
 
@@ -16,9 +16,11 @@ Python always runs from the venv at `~/repos/venv/` (never create another one).
 1. A TLDR at the top (see below).
 2. A header image with alt text (see below).
 3. A Humanizer pass over the post's prose (see below).
-4. A clean `./build.sh`, and a look at the post in the preview at desktop and mobile widths.
+4. A Russian translation (see below).
+5. A clean `./build.sh` with no "no ru translation" warnings, and a look at the post in the preview at desktop and
+   mobile widths, in both languages.
 
-This applies to new posts and to any later change to a post's text.
+This applies to new posts and to any later change to a post's text: change the translation too.
 
 ## TLDR
 
@@ -79,9 +81,42 @@ How to make one:
 - Check the result: open the PNG, then look at the post in the preview at desktop and mobile widths. Write `image_alt` to
   describe what the picture shows, including its labels.
 
+## Russian translation
+
+English is the main language and is written first. Every post, `about.md` and `data/cv.yaml` also has a Russian
+version next to it, with the language code before the extension:
+
+- `site/posts/2026-12-20-my-post.md` → `2026-12-20-my-post.ru.md`
+- `site/about.md` → `about.ru.md`
+- `site/data/cv.yaml` → `cv.ru.yaml` (only the `cv:` part; keep the English section keys)
+
+Interface text (menus, dates, category names, CV section titles) is in `site/i18n.yaml`. A new post category needs
+its Russian name under `tags:` there.
+
+A translated post's front matter needs only `title`, `summary` and `image_alt`; it inherits `date`, `slug`,
+`categories`, `image` and `layout` from the English file. Translate the whole post, the TLDR included, after the
+English Humanizer pass.
+
+- Keep every fact, number, name, date, quote, hedge and link of the English post. Translate link text, not URLs.
+- Use local number formats: `862 800`, `8,3 млн`, `0,4%` (non-breaking space between digit groups, decimal comma).
+  `млн`, `млрд`, `трлн`; `сомов` / `сом` for som.
+- Dates in prose: `14 декабря 2026 года`.
+- Keep code blocks, command output and product, company and bank names as in English.
+- `image_alt`: describe the picture in the target language; quote any English text in the image as it is, then give
+  its translation in parentheses. Header images are not translated.
+- Natural language, not word-for-word: Russian readers should not feel it was translated. Spell out an
+  acronym the first time, as in English (ИИ for AI).
+- HTML posts with charts: translate the text inside `<script>` as well (labels, tooltips, legends, units), but never
+  data keys such as bank names or `'9M 2026'`; add a display helper instead. Check the script still parses
+  (`node --check`), and that no English is left on the page.
+- Check every translation: `~/repos/venv/bin/python tools/check_translation.py <original> <translation>`. Links and
+  numbers must match; explain any difference it reports.
+
+When the CV changes (`cv.yaml` is copied in from the CV repo), update `cv.ru.yaml` to match.
+
 ## Humanizer pass before pushing
 
-Before pushing any new or changed post to the remote, run the Humanizer skill (`humanizer:humanizer`, from the
+Before pushing any new or changed post to the remote, run the Humanizer skill (English text only) (`humanizer:humanizer`, from the
 Humanizer plugin) on the post file and apply its rewrite.
 
 - Run it on the whole post, the TLDR included. Code, tables of data, YAML front matter and link targets stay as they are.

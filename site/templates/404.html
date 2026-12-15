@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
 <header class="page-head">
-  <h1>Page not found</h1>
-  <p class="muted">That page doesn't exist. Try the <a href="/">home page</a> or the <a href="/blog/">blog</a>.</p>
+  {% for code, lt in languages %}
+  {% set p = '' if loop.first else '/' ~ code %}
+  {% if loop.first %}<h1>{{ lt.not_found_heading }}</h1>{% endif %}
+  <p class="muted" lang="{{ code }}">{% if not loop.first %}<strong>{{ lt.not_found_heading }}.</strong> {% endif %}{{ lt.not_found_text.format(home=p ~ '/', blog=p ~ '/blog/') | safe }}</p>
+  {% endfor %}
 </header>
 {% endblock %}

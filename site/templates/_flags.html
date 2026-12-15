@@ -1,0 +1,9 @@
+{# Small flag icons for the language menu, drawn inline so they look the same on every OS
+   (emoji flags show as plain letters on Windows). All use a 30x20 box. #}
+{% macro flag(code) %}
+{% if code == 'us' %}
+<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path fill="#fff" d="M0 1.54h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.07h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0z"/><rect width="12" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="1.8" r=".55"/><circle cx="6" cy="1.8" r=".55"/><circle cx="10" cy="1.8" r=".55"/><circle cx="4" cy="3.9" r=".55"/><circle cx="8" cy="3.9" r=".55"/><circle cx="2" cy="6" r=".55"/><circle cx="6" cy="6" r=".55"/><circle cx="10" cy="6" r=".55"/><circle cx="4" cy="8.1" r=".55"/><circle cx="8" cy="8.1" r=".55"/></g></svg>
+{% elif code == 'ru' %}
+<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg>
+{% endif %}
+{% endmacro %}

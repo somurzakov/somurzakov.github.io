@@ -1,17 +1,25 @@
+{% from "_flags.html" import flag %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+  <title>{% if title %}{{ title }} · {% endif %}{{ t.site_title }}</title>
+  <meta name="description" content="{% block description %}{{ t.site_description }}{% endblock %}">
   <meta name="author" content="{{ site.author }}">
-  <meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ site.title }}{% endif %}">
+  <meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ t.site_title }}{% endif %}">
+  <meta property="og:locale" content="{{ t.og_locale }}">
   <meta property="og:description" content="{{ self.description() }}">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   {% if canonical %}
   <link rel="canonical" href="{{ canonical }}">
   <meta property="og:url" content="{{ canonical }}">
+  {% endif %}
+  {% for code, href in hreflangs %}
+  <link rel="alternate" hreflang="{{ code }}" href="{{ href }}">
+  {% endfor %}
+  {% if x_default %}
+  <link rel="alternate" hreflang="x-default" href="{{ x_default }}">
   {% endif %}
   {% block og_image %}{% endblock %}
   <script>
@@ -35,21 +43,31 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css?v={{ css_version }}">
   <link rel="stylesheet" href="/assets/pygments.css">
-  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ t.feed_title }}" href="{{ L }}/feed.xml">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/">{{ site.title }}</a>
-      <nav>
-        <a href="/"{% if page == 'home' %} aria-current="page"{% endif %}>About</a>
-        <a href="/cv/"{% if page == 'cv' %} aria-current="page"{% endif %}>CV</a>
-        <a href="/blog/"{% if page == 'blog' %} aria-current="page"{% endif %}>Blog</a>
-        <span class="theme-switch" role="group" aria-label="Color theme" hidden>
-          <button type="button" data-theme-choice="light" aria-label="Light theme"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></g></svg><span class="lbl">Light</span></button>
-          <button type="button" data-theme-choice="dark" aria-label="Dark theme"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.6 10.4A6 6 0 0 1 5.6 2.4a6 6 0 1 0 8 8z"/></svg><span class="lbl">Dark</span></button>
-        </span>
+      <a class="brand" href="{{ L }}/">{{ t.site_title }}</a>
+      <nav class="site-nav">
+        <a href="{{ L }}/"{% if page == 'home' %} aria-current="page"{% endif %}>{{ t.nav_about }}</a>
+        <a href="{{ L }}/cv/"{% if page == 'cv' %} aria-current="page"{% endif %}>{{ t.nav_cv }}</a>
+        <a href="{{ L }}/blog/"{% if page == 'blog' %} aria-current="page"{% endif %}>{{ t.nav_blog }}</a>
       </nav>
+      <div class="site-controls">
+        <details class="lang-menu">
+          <summary aria-label="{{ t.language }}: {{ t.native_name }}" title="{{ t.language }}">{{ flag(t.flag) }}<span class="code">{{ t.short }}</span><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul>
+            {% for code, lt, href in lang_links %}
+            <li><a href="{{ href }}" hreflang="{{ code }}" lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>{{ flag(lt.flag) }}<span>{{ lt.native_name }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </details>
+        <span class="theme-switch" role="group" aria-label="{{ t.color_theme }}" hidden>
+          <button type="button" data-theme-choice="light" aria-label="{{ t.theme_light_aria }}" title="{{ t.theme_light_aria }}"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></g></svg><span class="lbl">{{ t.theme_light }}</span></button>
+          <button type="button" data-theme-choice="dark" aria-label="{{ t.theme_dark_aria }}" title="{{ t.theme_dark_aria }}"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.6 10.4A6 6 0 0 1 5.6 2.4a6 6 0 1 0 8 8z"/></svg><span class="lbl">{{ t.theme_dark }}</span></button>
+        </span>
+      </div>
     </div>
   </header>
   <main class="wrap">
@@ -57,10 +75,10 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <span>© {{ year }} {{ site.author }}</span>
+      <span>© {{ year }} {{ t.site_title }}</span>
       <span class="links">
         {% for link in site.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
-        <a href="/feed.xml">RSS</a>
+        <a href="{{ L }}/feed.xml">RSS</a>
       </span>
     </div>
   </footer>
@@ -86,6 +104,15 @@
     });
     show(root.getAttribute("data-theme") || "light");
     sw.hidden = false;
+  })();
+  (function () {
+    // Close the language menu on an outside click or Escape.
+    var menu = document.querySelector(".lang-menu");
+    if (!menu) return;
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+    });
   })();
 </script>
 </body>

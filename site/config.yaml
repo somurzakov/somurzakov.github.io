@@ -15,3 +15,7 @@ links:
     url: https://www.linkedin.com/in/somurzakov/
   - label: Email
     url: mailto:somurzakov@gmail.com
+
+# Languages: the first one is the main language, served at the site root; the others under /<code>/.
+# Interface text for each language is in site/i18n.yaml.
+languages: [en, ru]
