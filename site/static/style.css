@@ -11,7 +11,10 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Iowan Old Style", "Charter", "Georgia", serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --measure: 44rem;
+  /* Page width grows with the window: ~700px on small laptops, up to ~1150px on large screens. */
+  --measure: clamp(44rem, 62vw, 72rem);
+  /* Running text stays at a comfortable line length (~75 characters) inside wider pages. */
+  --text-measure: 44rem;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -102,6 +105,8 @@ main.wrap { padding-top: 2.75rem; padding-bottom: 4rem; }
 .post-foot { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
 /* Long-form text */
+.prose > p, .prose > ul, .prose > ol, .prose > blockquote, .prose > dl,
+.post-cards p, .page-head p, .cv-entry p, .cv-entry ul, .intro .prose > * { max-width: var(--text-measure); }
 .prose { font-family: var(--serif); font-size: 1.1rem; line-height: 1.7; }
 .intro .prose { font-family: var(--sans); font-size: 1.05rem; }
 .prose h2 { font-family: var(--sans); font-size: 1.45rem; margin: 2.25rem 0 .75rem; }

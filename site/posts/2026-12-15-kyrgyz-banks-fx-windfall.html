@@ -8,9 +8,10 @@ categories: [kyrgyzstan, economics]
 <style>
 /* Scoped to this post. Colours come from the site palette in style.css. */
 .fx{--ink:var(--text);--mute:var(--muted);--co:var(--accent);--base:#c9ccd3;--red:#b42318;--org:#b54708;--amb:#a16207;--grey:#7a818c;
-  font-family:var(--sans);font-size:1rem;line-height:1.55}
+  font-family:var(--sans);font-size:1rem;line-height:1.55;container-type:inline-size}
 @media (prefers-color-scheme:dark){.fx{--base:#3a414c;--red:#f97066;--org:#fdb022;--amb:#facc15;--grey:#8b95a3}}
 .fx p,.fx li{font-family:var(--serif);font-size:1.1rem;line-height:1.7}
+.fx p{max-width:var(--text-measure,44rem)}
 .fx .lede{font-size:1.2rem;color:var(--accent);font-weight:600;font-family:var(--sans);line-height:1.45}
 .fx section{margin-top:2.75rem}
 .fx .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1.5rem 0 .75rem}
@@ -70,6 +71,12 @@ categories: [kyrgyzstan, economics]
   .fx .stack td{display:flow-root;border:0;padding:.15rem 0;padding-inline-start:7em}
   .fx .stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:600}
   .fx .br{grid-template-columns:5.5rem minmax(0,1fr) 4.5rem}
+}
+/* Wider screens: use the room for figures, keep text at reading width */
+@container (min-width:52rem){
+  .fx .figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fx .two{grid-template-columns:minmax(0,1.7fr) minmax(16rem,1fr);align-items:start}
+  .fx .br{grid-template-columns:9rem minmax(0,1fr) 6rem}
 }
 @media (prefers-reduced-motion:reduce){.fx *{transition:none!important}}
 </style>
