@@ -63,6 +63,20 @@ You took the risk, found the market and validated the idea. The lab collects the
 
 And the labs have every reason to keep doing this. They're valued in the hundreds of billions and need growth to justify it. The goal isn't to be a model vendor. It's to hook every company to continuous token consumption, the way people need air and food: not a product you choose, but a dependency you can't turn off. A healthy ecosystem of independent apps on top is nice, until one of those apps becomes a big enough revenue line to be worth taking.
 
+## The same thing, one expert at a time
+
+Startups aren't the only ones handing over their know-how. A whole industry now exists to buy it directly from professionals.
+
+[Mercor](https://techcrunch.com/2025/10/29/how-ai-labs-use-mercor-to-get-the-data-companies-wont-share/) is the best-known example. It runs a marketplace where doctors, lawyers, bankers, engineers and other specialists get paid by the hour, often $100 to $200, to write tasks, solve them step by step, and grade model answers. Those traces are exactly what a lab needs to teach a model how an expert works through a problem. By its own account Mercor now pays experts more than [$4 million a day](https://www.thestar.com.my/tech/tech-news/2026/08/08/the-work-of-helping-ai-destroy-work), and it [raised $750 million at a $20 billion valuation](https://aiweekly.co/issues/ai-labs-pay-bankers-150-an-hour-mercor-just-hit-20-billion) in November 2026. It isn't alone: Scale AI, Surge and others sell the same thing to the labs.
+
+The labs aren't buying this data for fun. TechCrunch's headline sums up the deal: labs use Mercor to get the data companies won't share. The knowledge that used to live inside firms and inside people's heads, accumulated over careers, gets turned into training data at an hourly rate.
+
+Now apply that to my field. Building a model that can triage alerts, hunt for threats, review an architecture for weaknesses or run an incident doesn't take the whole security profession. It takes a few hundred good security engineers, each spending a few weeks writing down how they actually do the job: which logs they pull first, which signals they ignore, how they decide a finding is real. Even in the best case, where only a handful of people ever do this, that's enough. They get paid once. The model learns the pattern for good, gets copied to every customer, and is sold back to the employers of the other tens of thousands of security engineers as a cheaper replacement for them.
+
+Look at it the way an economist would. The few people who sell their expertise capture a few weeks of contract income. Everyone else in the profession loses part of the value of their skills: fewer junior roles, slower raises, a shorter career, less lifetime earnings. Nobody asked them, and nobody pays them. It's the same thing that happens to startups, just at the scale of individual careers: whoever feeds the model the pattern first does the lab's R&D for it, and the lab keeps the upside.
+
+I don't blame anyone for taking $150 an hour. But if you're a security engineer thinking about it, know what you're selling. It isn't an afternoon of your time. It's part of the moat around your whole profession.
+
 ## What to build instead
 
 I don't think the answer is "don't use LLMs". I use them every day. The answer is: **don't make token usage your core technology.** Build a system that solves a customer problem, and treat the model as one component of it, the way you treat a database or a queue.
@@ -75,5 +89,7 @@ Some practical tests:
 - **Let the model propose, let your system verify.** Especially in security: an LLM can suggest that a bug exists or that a permission is excessive, but the decision should come from something deterministic and auditable that you own.
 - **Stay portable.** Keep the provider behind an interface. Run open-weight models for the hot path where you can. If one vendor can switch you off, as Windsurf learned, you have a single point of failure, not a supplier.
 - **Sell outcomes, not tokens.** Customers pay for fewer breaches, faster audits, closed tickets. If your pricing and your margins are a function of tokens, you're a reseller, and resellers lose when the manufacturer opens its own store.
+
+The strongest version of this is sovereign AI: run open-weight models (Qwen, DeepSeek, Mistral, Llama, gpt-oss and their successors) on GPUs you own or rent, with your own inference stack (vLLM, SGLang), fine-tuning, evals and logging, all inside your own network. You control the whole stack, from the hardware to the prompts. Your traces, the record of how your company or your profession actually works, never leave the building, so no frontier lab can mine them for its next feature or its next training run. If running your own GPUs isn't realistic yet, the next best option is to use the same frontier models through a cloud provider such as AWS Bedrock with zero data retention, instead of calling Anthropic's or OpenAI's API directly. The models run inside AWS, and AWS says Bedrock doesn't store your prompts and completions, doesn't use them for training, and doesn't share them with the model provider. You still depend on someone else's model and roadmap, but the lab no longer sees your traffic. Full sovereignty costs more in engineering and operations, and open models usually trail the frontier by some months. But for the workflows that are your core business, that's a fair price for not handing your playbook to the company most likely to compete with you.
 
 The frontier labs will keep getting better and keep expanding. That's fine. Build something that gets better when they do, instead of something they can ship next Tuesday.
