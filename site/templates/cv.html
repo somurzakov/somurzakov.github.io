@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block description %}{{ t.cv_description.format(name=cv.name, headline=cv.headline) }}{% endblock %}
 {% block content %}
+<p class="cv-back"><a href="{{ L }}/">{{ t.about_back }}</a></p>
 <header class="page-head cv-head">
   <div>
     <h1>{{ cv.name }}</h1>

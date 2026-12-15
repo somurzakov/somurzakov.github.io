@@ -50,8 +50,7 @@
     <div class="wrap">
       <a class="brand" href="{{ L }}/">{{ t.site_title }}</a>
       <nav class="site-nav">
-        <a href="{{ L }}/"{% if page == 'home' %} aria-current="page"{% endif %}>{{ t.nav_about }}</a>
-        <a href="{{ L }}/cv/"{% if page == 'cv' %} aria-current="page"{% endif %}>{{ t.nav_cv }}</a>
+        <a href="{{ L }}/"{% if page == 'home' %} aria-current="page"{% elif page == 'cv' %} aria-current="true"{% endif %}>{{ t.nav_about }}</a>
         <a href="{{ L }}/blog/"{% if page == 'blog' %} aria-current="page"{% endif %}>{{ t.nav_blog }}</a>
       </nav>
       <div class="site-controls">

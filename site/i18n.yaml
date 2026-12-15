@@ -12,7 +12,6 @@ en:
   site_title: Sultan Omurzakov
   site_description: Security engineer. Platform security, identity and authorization, supply chain.
   nav_about: About
-  nav_cv: CV
   nav_blog: Blog
   language: Language
   color_theme: Color theme
@@ -22,6 +21,7 @@ en:
   theme_dark_aria: Dark theme
   photo_alt: Photo of {name}
   read_cv: Read my CV
+  about_back: ← About
   download_pdf: Download PDF
   writing: Writing
   all_posts_more: All posts →
@@ -58,7 +58,6 @@ ru:
   site_title: Султан Омурзаков
   site_description: Инженер по безопасности. Безопасность платформ, идентификация и авторизация, цепочка поставок ПО.
   nav_about: Обо мне
-  nav_cv: Резюме
   nav_blog: Блог
   language: Язык
   color_theme: Цветовая тема
@@ -68,6 +67,7 @@ ru:
   theme_dark_aria: Тёмная тема
   photo_alt: 'Фото: {name}'
   read_cv: Читать резюме
+  about_back: ← Обо мне
   download_pdf: Скачать PDF (на английском)
   writing: Статьи
   all_posts_more: Все статьи →
