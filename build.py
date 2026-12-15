@@ -57,6 +57,7 @@ class Post:
     tags: list[str] = field(default_factory=list)
     reading_minutes: int = 1
     standalone: bool = False  # .html post: published as its own full page
+    raw_html: bool = False  # body is HTML (standalone page, or a fragment shown in the post template)
 
     @property
     def tag_links(self) -> list[tuple[str, str]]:
@@ -95,19 +96,23 @@ def load_post(path: Path, allow_draft: bool = False) -> Post | None:
     if not isinstance(date, dt.date) or "title" not in meta:
         raise SystemExit(f"{path}: front matter needs 'title' and 'date' (YYYY-MM-DD)")
     slug = meta.get("slug") or (name_date.group(2) if name_date else path.stem)
-    standalone = path.suffix == ".html"
-    text_only = re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", body, flags=re.S) if standalone else body
+    raw_html = path.suffix == ".html"
+    # .html posts are full pages unless the front matter says `layout: post`,
+    # in which case the body is an HTML fragment rendered inside post.html.
+    standalone = raw_html and meta.get("layout") != "post"
+    text_only = re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", body, flags=re.S) if raw_html else body
     words = len(re.findall(r"\w+", text_only))
     tags = list(meta.get("categories") or []) + list(meta.get("tags") or [])
     return Post(
         title=meta["title"],
         date=date,
         slug=slug,
-        body_html=body if standalone else md(body),
+        body_html=body if raw_html else md(body),
         summary=meta.get("summary", ""),
         tags=list(dict.fromkeys(str(t) for t in tags)),
         reading_minutes=max(1, math.ceil(words / 230)),
         standalone=standalone,
+        raw_html=raw_html,
     )
 
 
@@ -212,7 +217,7 @@ def atom_feed(config: dict, posts: list[Post]) -> str:
     <id>{base}{p.url}</id>
     <updated>{ts(p.date)}</updated>
     <summary>{xml_escape(p.summary)}</summary>
-    <content type="html">{xml_escape(p.summary if p.standalone else p.body_html)}</content>
+    <content type="html">{xml_escape(p.summary if p.raw_html else p.body_html)}</content>
   </entry>"""
         for p in posts[:20]
     )
