@@ -3,7 +3,11 @@ title: "Role mining: what IAM can borrow from the Netflix Prize"
 date: 2026-12-11
 summary: Finding roles in messy access data is a biclique cover problem, and the matrix factorization tricks behind movie recommendations solve it surprisingly well.
 tags: [iam, authorization, machine-learning]
+image: /assets/img/role-mining-hero.png
+image_alt: 'A users × permissions access matrix with three colored blocks of grants and two stray ones, shown as approximately equal to a users × roles matrix times a roles × permissions matrix.'
 ---
+
+> **TLDR:** Roles cut the number of individual grants you have to request, approve and review, but in a real company you have to find them in messy access data. That is the minimum biclique cover problem, which is NP-hard, and the matrix factorization behind the Netflix Prize approximates it well. Non-negative matrix factorization (NMF) matches how access works, and on a noisy synthetic company of 60 users it recovered all three real roles without being told what they were. The math proposes roles; people who know the org still name them, tune the threshold and decide which leftover grants are legitimate.
 
 In July 2025 I gave a talk at the OWASP Bay Area meetup about using machine learning to find roles in access data. This post is the written version, with a small example you can run yourself. ([Slides here](https://docs.google.com/presentation/d/1-ycXYQZCkUKhxCE5jdcms9oRUY0CNpWr/edit?usp=sharing).)
 
