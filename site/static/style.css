@@ -15,9 +15,24 @@
   --measure: clamp(44rem, 62vw, 72rem);
   /* Running text stays at a comfortable line length (~75 characters) inside wider pages. */
   --text-measure: 44rem;
+  color-scheme: light;
+}
+/* Dark theme. A script in base.html sets data-theme on <html> from the reader's saved
+   choice or their system setting; without JavaScript the media query below applies. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111418;
+  --surface: #171b21;
+  --text: #e6e8eb;
+  --muted: #9aa3ae;
+  --line: #2a3038;
+  --accent: #a9c4ef;
+  --accent-soft: #1d2a3d;
+  --link: #8fb4f0;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --bg: #111418;
     --surface: #171b21;
     --text: #e6e8eb;
@@ -52,6 +67,18 @@ h1 { font-size: 2.1rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
 .site-header nav a { margin-left: 1.25rem; color: var(--muted); text-decoration: none; font-size: .95rem; }
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--accent); }
 .site-header nav a[aria-current="page"] { font-weight: 600; }
+.site-header nav { display: flex; align-items: center; }
+.theme-switch { display: inline-flex; margin-left: 1.25rem; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.theme-switch[hidden] { display: none; }
+.theme-switch button {
+  font: inherit; font-size: .8rem; line-height: 1; color: var(--muted); background: none; border: 0;
+  border-radius: 999px; padding: .3rem .6rem; cursor: pointer;
+}
+.theme-switch button { display: inline-flex; align-items: center; gap: .3rem; }
+.theme-switch .ico { width: .85rem; height: .85rem; flex-shrink: 0; }
+.theme-switch button:hover { color: var(--accent); }
+.theme-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.theme-switch button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
 main.wrap { padding-top: 2.75rem; padding-bottom: 4rem; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; padding-top: 1.5rem; padding-bottom: 2rem; }
@@ -149,7 +176,11 @@ pre code { background: none; padding: 0; font-size: inherit; }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   h1 { font-size: 1.75rem; }
-  .site-header nav a { margin-left: .9rem; }
+  .site-header nav a { margin-left: .75rem; }
+  .theme-switch { margin-left: .6rem; }
+  .theme-switch button { padding: .35rem .45rem; }
+  .theme-switch .lbl { display: none; }
+  .brand { white-space: nowrap; font-size: .95rem; }
   .cv-entry .meta { text-align: left; width: 100%; }
   .skills { grid-template-columns: 1fr; }
   .skills dd { margin-bottom: .5rem; }

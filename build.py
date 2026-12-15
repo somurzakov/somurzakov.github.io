@@ -264,9 +264,13 @@ def build(include_drafts: bool = False) -> None:
     if (SRC / "root").is_dir():
         shutil.copytree(SRC / "root", OUT, dirs_exist_ok=True)
     css = HtmlFormatter(style="friendly").get_style_defs(".highlight")
-    dark = HtmlFormatter(style="github-dark").get_style_defs(".highlight")
+    dark_fmt = HtmlFormatter(style="github-dark")
+    # Dark highlighting follows the theme switch (data-theme on <html>); the media
+    # query covers readers without JavaScript.
+    dark = dark_fmt.get_style_defs('[data-theme="dark"] .highlight')
+    dark_nojs = dark_fmt.get_style_defs(":root:not([data-theme]) .highlight")
     (OUT / "assets" / "pygments.css").write_text(
-        css + "\n@media (prefers-color-scheme: dark) {\n" + dark + "\n}\n", encoding="utf-8"
+        css + "\n" + dark + "\n@media (prefers-color-scheme: dark) {\n" + dark_nojs + "\n}\n", encoding="utf-8"
     )
 
     def render(template: str, dest: str, **ctx) -> None:

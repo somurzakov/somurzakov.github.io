@@ -11,7 +11,8 @@ image_alt: 'A stream of ruble, dollar and euro coins flows over a row of nine ba
 /* Scoped to this post. Colours come from the site palette in style.css. */
 .fx{--ink:var(--text);--mute:var(--muted);--co:var(--accent);--base:#c9ccd3;--red:#b42318;--org:#b54708;--amb:#a16207;--grey:#7a818c;
   font-family:var(--sans);font-size:1rem;line-height:1.55;container-type:inline-size}
-@media (prefers-color-scheme:dark){.fx{--base:#3a414c;--red:#f97066;--org:#fdb022;--amb:#facc15;--grey:#8b95a3}}
+[data-theme=dark] .fx{--base:#3a414c;--red:#f97066;--org:#fdb022;--amb:#facc15;--grey:#8b95a3}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .fx{--base:#3a414c;--red:#f97066;--org:#fdb022;--amb:#facc15;--grey:#8b95a3}}
 .fx p,.fx li{font-family:var(--serif);font-size:1.1rem;line-height:1.7}
 .fx p{max-width:var(--text-measure,44rem)}
 .fx .lede{font-size:1.2rem;color:var(--accent);font-weight:600;font-family:var(--sans);line-height:1.45}
@@ -47,7 +48,8 @@ image_alt: 'A stream of ruble, dollar and euro coins flows over a row of nine ba
 .fx .lvl{display:inline-block;font:600 .75rem/1.4 var(--sans);padding:.05rem .55rem;border-radius:999px;color:#fff;vertical-align:.15em}
 .fx .t-sanctioned{background:var(--red)}.fx .t-high{background:var(--org)}.fx .t-elevated{background:var(--amb);color:#1a1400}
 .fx .t-moderate{background:var(--accent);color:var(--bg)}.fx .t-low,.fx .t-none{background:var(--grey)}
-@media (prefers-color-scheme:dark){.fx .lvl{color:#111418}}
+[data-theme=dark] .fx .lvl{color:#111418}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .fx .lvl{color:#111418}}
 .fx .bars{display:grid;gap:.65rem;margin-top:1rem}
 .fx .br{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 5.5rem;gap:.6rem;align-items:center;font-size:.88rem}
 .fx .br .tr{display:grid;gap:3px}
