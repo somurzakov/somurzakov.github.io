@@ -9,6 +9,10 @@
   <meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ site.title }}{% endif %}">
   <meta property="og:description" content="{{ self.description() }}">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  {% if canonical %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:url" content="{{ canonical }}">
+  {% endif %}
   {% block og_image %}{% endblock %}
   <script>
     // Theme: the reader's saved choice, otherwise their system setting.

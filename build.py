@@ -274,6 +274,9 @@ def build(include_drafts: bool = False) -> None:
     )
 
     def render(template: str, dest: str, **ctx) -> None:
+        # Canonical URL for every real page (not the 404), so search engines index one address.
+        if dest != "404.html":
+            ctx.setdefault("canonical", config["url"].rstrip("/") + "/" + dest.removesuffix("index.html"))
         path = OUT / dest
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(env.get_template(template).render(**ctx), encoding="utf-8")
