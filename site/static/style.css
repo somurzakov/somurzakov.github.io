@@ -94,7 +94,8 @@ main.wrap { padding-top: 2.75rem; padding-bottom: 4rem; }
 .post-cards h2 a { color: var(--accent); text-decoration: none; }
 .post-cards h2 a:hover { text-decoration: underline; }
 .post-cards p { margin: .25rem 0; }
-.tags span, .tag {
+.tags a, .tag {
+  text-decoration: none;
   display: inline-block; font-size: .78rem; color: var(--accent); background: var(--accent-soft);
   border-radius: 999px; padding: .05rem .55rem; margin-right: .35rem;
 }

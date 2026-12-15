@@ -2,8 +2,13 @@
 {% block description %}Writing by {{ site.author }} on security engineering.{% endblock %}
 {% block content %}
 <header class="page-head">
+  {% if category %}
+  <h1>{{ category }}</h1>
+  <p class="muted">Posts in this category. <a href="/blog/">All posts</a></p>
+  {% else %}
   <h1>Blog</h1>
-  <p class="muted">Notes on authorization, identity, supply-chain security, and ML/AI for security. <a href="/feed.xml">RSS</a></p>
+  <p class="muted">Notes on security engineering, and occasionally on other things I find interesting. <a href="/feed.xml">RSS</a></p>
+  {% endif %}
 </header>
 {% if posts %}
 <ul class="post-cards">
@@ -12,7 +17,7 @@
     <time datetime="{{ post.date.isoformat() }}">{{ post.date_human }}</time>
     <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
     {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
-    {% if post.tags %}<p class="tags">{% for t in post.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+    {% if post.tags %}<p class="tags">{% for t, u in post.tag_links %}<a href="{{ u }}">{{ t }}</a>{% endfor %}</p>{% endif %}
   </li>
   {% endfor %}
 </ul>

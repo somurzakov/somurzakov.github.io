@@ -56,6 +56,11 @@ class Post:
     summary: str = ""
     tags: list[str] = field(default_factory=list)
     reading_minutes: int = 1
+    standalone: bool = False  # .html post: published as its own full page
+
+    @property
+    def tag_links(self) -> list[tuple[str, str]]:
+        return [(t, f"/blog/category/{slugify(t)}/") for t in self.tags]
 
     @property
     def url(self) -> str:
@@ -67,6 +72,10 @@ class Post:
 
 
 FRONT_MATTER = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.S)
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
 
 
 def load_post(path: Path, allow_draft: bool = False) -> Post | None:
@@ -86,22 +95,29 @@ def load_post(path: Path, allow_draft: bool = False) -> Post | None:
     if not isinstance(date, dt.date) or "title" not in meta:
         raise SystemExit(f"{path}: front matter needs 'title' and 'date' (YYYY-MM-DD)")
     slug = meta.get("slug") or (name_date.group(2) if name_date else path.stem)
-    words = len(re.findall(r"\w+", body))
+    standalone = path.suffix == ".html"
+    text_only = re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", body, flags=re.S) if standalone else body
+    words = len(re.findall(r"\w+", text_only))
+    tags = list(meta.get("categories") or []) + list(meta.get("tags") or [])
     return Post(
         title=meta["title"],
         date=date,
         slug=slug,
-        body_html=md(body),
+        body_html=body if standalone else md(body),
         summary=meta.get("summary", ""),
-        tags=list(meta.get("tags") or []),
+        tags=list(dict.fromkeys(str(t) for t in tags)),
         reading_minutes=max(1, math.ceil(words / 230)),
+        standalone=standalone,
     )
 
 
 def load_posts(include_drafts: bool) -> list[Post]:
-    files = [(f, False) for f in sorted((SRC / "posts").glob("*.md"))]
+    def found(folder: str) -> list[Path]:
+        return sorted(f for f in (SRC / folder).glob("*") if f.suffix in (".md", ".html"))
+
+    files = [(f, False) for f in found("posts")]
     if include_drafts:
-        files += [(f, True) for f in sorted((SRC / "drafts").glob("*.md"))]
+        files += [(f, True) for f in found("drafts")]
     posts = [p for p in (load_post(f, d) for f, d in files) if p]
     slugs = [p.slug for p in posts]
     dupes = {s for s in slugs if slugs.count(s) > 1}
@@ -196,7 +212,7 @@ def atom_feed(config: dict, posts: list[Post]) -> str:
     <id>{base}{p.url}</id>
     <updated>{ts(p.date)}</updated>
     <summary>{xml_escape(p.summary)}</summary>
-    <content type="html">{xml_escape(p.body_html)}</content>
+    <content type="html">{xml_escape(p.summary if p.standalone else p.body_html)}</content>
   </entry>"""
         for p in posts[:20]
     )
@@ -231,6 +247,9 @@ def build(include_drafts: bool = False) -> None:
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(SRC / "static", OUT / "assets")
+    # Files served as-is at the site root (e.g. search-engine verification files)
+    if (SRC / "root").is_dir():
+        shutil.copytree(SRC / "root", OUT, dirs_exist_ok=True)
     css = HtmlFormatter(style="friendly").get_style_defs(".highlight")
     dark = HtmlFormatter(style="github-dark").get_style_defs(".highlight")
     (OUT / "assets" / "pygments.css").write_text(
@@ -247,11 +266,21 @@ def build(include_drafts: bool = False) -> None:
     render("cv.html", "cv/index.html", page="cv", cv=cv, title="CV")
     render("blog.html", "blog/index.html", page="blog", posts=posts, title="Blog")
     for post in posts:
-        render("post.html", f"blog/{post.slug}/index.html", page="blog", post=post, title=post.title)
+        if post.standalone:
+            write_standalone(post)
+        else:
+            render("post.html", f"blog/{post.slug}/index.html", page="blog", post=post, title=post.title)
+    categories: dict[str, list[Post]] = {}
+    for post in posts:
+        for tag in post.tags:
+            categories.setdefault(tag, []).append(post)
+    for tag, tagged in categories.items():
+        render("blog.html", f"blog/category/{slugify(tag)}/index.html", page="blog",
+               posts=tagged, category=tag, title=f"Category: {tag}")
     render("404.html", "404.html", page="404", title="Not found")
     (OUT / "feed.xml").write_text(atom_feed(config, posts), encoding="utf-8")
     base = config["url"].rstrip("/")
-    urls = ["/", "/cv/", "/blog/"] + [p.url for p in posts]
+    urls = ["/", "/cv/", "/blog/"] + [p.url for p in posts] + [f"/blog/category/{slugify(t)}/" for t in categories]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls)
@@ -260,6 +289,27 @@ def build(include_drafts: bool = False) -> None:
     )
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Built {len(posts)} post(s) into {OUT.relative_to(ROOT)}/")
+
+
+BACK_BAR = (
+    '<nav style="font:14px/1.4 system-ui,-apple-system,sans-serif;padding:10px max(5vw,16px);'
+    'border-bottom:1px solid rgba(128,128,128,.3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">'
+    '<a href="/" style="color:inherit;font-weight:600;text-decoration:none">{site}</a>'
+    '<span><a href="/blog/" style="color:inherit">← All posts</a> · {date}{cats}</span></nav>'
+)
+
+
+def write_standalone(post: Post) -> None:
+    """Publish a full-HTML post as-is, with a slim bar linking back to the site."""
+    config = yaml.safe_load((SRC / "config.yaml").read_text(encoding="utf-8"))
+    cats = "".join(f' · <a href="{u}" style="color:inherit">{t}</a>' for t, u in post.tag_links)
+    bar = BACK_BAR.format(site=config["title"], date=post.date_human, cats=cats)
+    html, n = re.subn(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + bar, post.body_html, count=1)
+    if not n:
+        raise SystemExit(f"{post.slug}: standalone post has no <body> tag")
+    dest = OUT / "blog" / post.slug / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(html, encoding="utf-8")
 
 
 def serve(port: int = 8000) -> None:

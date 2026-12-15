@@ -7,7 +7,7 @@
     <h1>{{ post.title }}</h1>
     <p class="muted">
       <time datetime="{{ post.date.isoformat() }}">{{ post.date_human }}</time> · {{ post.reading_minutes }} min read
-      {% if post.tags %} · {% for t in post.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% endif %}
+      {% if post.tags %} · {% for t, u in post.tag_links %}<a class="tag" href="{{ u }}">{{ t }}</a>{% endfor %}{% endif %}
     </p>
   </header>
   <div class="prose">
