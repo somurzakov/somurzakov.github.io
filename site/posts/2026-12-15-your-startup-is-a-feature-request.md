@@ -1,5 +1,5 @@
 ---
-title: "Your AI startup is someone else's feature request"
+title: "Your successful AI startup is a future feature in the next Claude Code/OpenAI Codex release"
 date: 2026-12-15
 summary: Most AI startups wrap a frontier model or build an agent on top of one. Every release from the lab they depend on can turn their product into a checkbox, and cybersecurity is next in line.
 tags: [ai, startups, security]
