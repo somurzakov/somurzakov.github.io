@@ -156,7 +156,9 @@ def load_post(path: Path, allow_draft: bool = False, meta: dict | None = None, b
     # .html posts are full pages unless the front matter says `layout: post`,
     # in which case the body is an HTML fragment rendered inside post.html.
     standalone = raw_html and meta.get("layout") != "post"
-    text_only = re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", body, flags=re.S) if raw_html else body
+    text_only = re.sub(r"<(script|style)\b.*?</\1>", " ", body, flags=re.S)  # inline charts aren't reading time
+    if raw_html:
+        text_only = re.sub(r"<[^>]+>", " ", text_only)
     words = len(re.findall(r"\w+", text_only))
     tags = list(meta.get("categories") or []) + list(meta.get("tags") or [])
     return Post(
