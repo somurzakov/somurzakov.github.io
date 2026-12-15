@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import functools
+import hashlib
 import http.server
 import math
 import re
@@ -247,7 +248,10 @@ def build(include_drafts: bool = False) -> None:
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    env.globals.update(site=config, year=dt.date.today().year)
+    # Short content hash for the stylesheet URL, so browsers fetch the new CSS
+    # whenever it changes instead of reusing a cached copy.
+    css_version = hashlib.sha256((SRC / "static" / "style.css").read_bytes()).hexdigest()[:10]
+    env.globals.update(site=config, year=dt.date.today().year, css_version=css_version)
 
     posts = load_posts(include_drafts)
     cv = load_cv()
