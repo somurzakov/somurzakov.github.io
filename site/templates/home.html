@@ -21,18 +21,6 @@
 </section>
 
 <section>
-  <h2 class="section-title">{{ t.selected_work }}</h2>
-  <ul class="work-list">
-    {% for item in home.work %}
-    <li>
-      <h3>{{ item.title | safe }}</h3>
-      <p>{{ item.html | safe }}</p>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-
-<section>
   <h2 class="section-title">{{ t.writing }}</h2>
   {% if posts %}
   <ul class="post-cards home-posts">
@@ -60,4 +48,16 @@
   <p class="outside">{{ home.outside | safe }}</p>
 </section>
 {% endif %}
+
+<section>
+  <h2 class="section-title">{{ t.selected_work }}</h2>
+  <ul class="work-list">
+    {% for item in home.work %}
+    <li>
+      <h3>{{ item.title | safe }}</h3>
+      <p>{{ item.html | safe }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 {% endblock %}
