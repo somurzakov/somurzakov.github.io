@@ -1,6 +1,6 @@
 ---
 title: "Why did the internet slow down in Kyrgyzstan?"
-date: 2026-12-15
+date: 2026-12-16
 summary: The country's international links fill up every evening, and almost all of them now sit behind one state company. Routing data, latency probes and 2,772 speed tests show how it happened.
 tags: [kyrgyzstan, networking]
 image: /assets/img/kyrgyz-internet-hero.png
